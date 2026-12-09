@@ -99,100 +99,423 @@
       font-family: var(--font-sans);
     }
 
-    /* 最終 8/8 彩蛋：外星人購物中心（宇宙購物中心） */
+    /* 最終 8/8 彩蛋：2000年代土味無設計感「宇宙購物中心」 */
     body.theme-alien {
-      --bg: #070312;
-      --surface: #110824;
-      --surface-alt: #180d33;
-      --text: #f3e8ff;
-      --text-muted: #a78bfa;
-      --accent: #a3e635;
-      --accent-ink: #070312;
-      --accent-soft: rgba(163, 230, 53, 0.14);
-      --border: #3b1d6e;
-      --border-strong: #a3e635;
-      font-family: var(--font-mono);
+      --bg: #000000;
+      --surface: #000000;
+      --surface-alt: #c0c0c0;
+      --text: #ffff00;
+      --text-muted: #00ff00;
+      --accent: #0000ff;
+      --accent-ink: #ffffff;
+      --accent-soft: #ff00ff;
+      --border: #808080;
+      --border-strong: #ffffff;
+      font-family: "PMingLiU", "新細明體", "DFKai-SB", "標楷體", "Times New Roman", serif;
+      background-color: #000000;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        radial-gradient(circle at 12% 18%, #fff 1.5px, transparent 2px),
+        radial-gradient(circle at 86% 24%, #fff 2px, transparent 2.5px),
+        radial-gradient(circle at 22% 76%, #fff 1.5px, transparent 2px),
+        radial-gradient(circle at 78% 82%, #fff 2px, transparent 2.5px);
     }
 
     body.theme-alien .crt-overlay {
-      opacity: 0.45;
+      opacity: 0;
+    }
+
+    @keyframes retroBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes marqueeSlide {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .retro-marquee-bar {
+      overflow: hidden;
+      background: #0000ff;
+      color: #ffff00;
+      border-top: 2px solid #ffffff;
+      border-bottom: 2px solid #808080;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      font-family: "DFKai-SB", "標楷體", "PMingLiU", serif;
+    }
+
+    .retro-marquee-inner {
+      display: inline-block;
+      padding-left: 20px;
+      animation: marqueeSlide 11s linear infinite;
+    }
+
+    .blink-tag {
+      display: inline-block;
+      background: #ff0000;
+      color: #ffff00;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 4px;
+      margin-right: 4px;
+      animation: retroBlink 0.75s steps(1) infinite;
+    }
+
+    /* 2000年代土味彩虹廣告頁（套用使用者上傳彩虹漸層） */
+    .alien-sunburst-card {
+      position: relative;
+      overflow: hidden;
+      border: 5px ridge #dfdfdf;
+      padding: 20px 14px 24px;
+      text-align: center;
+      color: #ffffff;
+      background: url('data:image/jpeg;base64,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Gmhc0m6m5pM07G6pDt1GaZn3pMiixapj930opmRRRYfsj6vop2BRgV/llzHptjaKdgUYFK5DkJilxRS4ouS5CUuKWii5DkFFLilxU3M3IQCloxS4p3IbFoooqbmMmKOtLRRQYthRRSgYqDGTFooooOaTClFJSimc8pC0UUUHNKQUUUUJHNOQU2gnNFWkcc5BTT1pSaSrijnnIQ0lFITWqRxTkIelRk04nimGtYo4qkhD3php5ph610xRxTkNJqM9KeelMNbQRw1JDD3ph6U40011wicE5DDUbU81G1dlOJxVZETUw9ae1RnrXbCBwzZG1RnvUjVGe9dtKJxTYw9KjbrUh6VG3WvSpROObIz1ph70800ivRpROWRGetMp5pp616tKOhhIZimnpTqaa9OhEykhhpD0pxpterTjoZtDaD0oPWg9K9ShAdhtNp1Nr1qMR8op6UlFIelenSRrGIlFFNr1aUTqjEU0w0pPFMJr0qaOqnEDTDSk0wmvQpo7qcBrdKhapGPFQsa6oxPSowGMahY1IxqFjzW8Inr0IDGNRMaex4qFjXRGJ61GAxqhY1IxqBjWyR7FGA1jULGnsahY1SienSpiMahY05jUTHmtkj1aVPQQmoyaUtURatFE9GlSFJqMmlLVEW5q+U7qdMUmkJppamlqpROuFEUmm5ppak3VXKdMaIuaQmmZo3VVjdUh2aM0zdSZosaKkP3e9FRZop2D2Z9d49qMe1Oor/Ki5LkNx7UY9qdRRchsbRjNOwKKLkuQYoop2KLkOQmDRiloqbmbYUuDS4ooIbExS0UUrmMpBS4oFLQYuQUUUUGMpCgUtFFM5pMbSikpRQc8pC0UUUHNKQU0miirSOacgozR2ptWkcc5BSGlpp61aRyTkB6U09KU9aQ9K2ijjnIYaaac1MreCOOchD0NMNOPemGumKOOchp60w040w9K2gjhqMaaYelOPemHpXXCJwVJDGqNqkPeo2rrpo46rImqM09qYetejTicUmMamNT2qNu9dtOJxzYw9KjbrUh6VG3WvSpROObGHrTT0px600969GlEwZGabTz1plerSjoYSGGmmn009K9GgjNjD1ph608009K9WkiBh60HpSnrSHpXq0Y6DQ2m06m16tCJokFNNOPSm16dKJvGIh60lFIeterSR1QiNJ4phNKelMJrvpo7acAJqMmnGmHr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') center/cover no-repeat;
+    }
+
+    .alien-speech-bubble {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid #000000;
+      padding: 12px 22px;
+      margin-bottom: 14px;
+      font-family: "DFKai-SB", "標楷體", "Comic Sans MS", serif;
+    }
+
+    .rainbow-text {
+      background: linear-gradient(90deg, #ff0000, #ff9900, #00cc00, #0000ff, #cc00cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+    }
+
+    .tada-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 6px 0 16px;
+    }
+
+    .tada-word {
+      font-size: 32px;
+      font-weight: 900;
+      font-family: "Comic Sans MS", "Times New Roman", cursive;
+      color: #ffff00;
+      text-shadow: 2px 2px 0 #ff0000, -2px -2px 0 #0000ff;
+    }
+
+    .tada-word.right {
+      color: #00ff00;
+      text-shadow: 2px 2px 0 #000000, -2px -2px 0 #ff00ff;
+      margin-top: 18px;
+    }
+
+    .comic-choice-link {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      background: #c0c0c0;
+      border: 3px outset #ffffff;
+      color: #0000ee;
+      font-family: "PMingLiU", "新細明體", serif;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: underline;
+      padding: 10px 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .comic-choice-link.sub {
+      color: #800080;
+      font-size: 15px;
+    }
+
+    /* 2000年代復古瀏覽器視窗 */
+    .retro-browser-win {
+      background: #c0c0c0;
+      border: 3px outset #ffffff;
+      border-bottom: 10px solid #0000ff;
+      overflow: hidden;
+    }
+
+    .retro-tab-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #000080, #1084d0);
+      padding: 4px 8px;
+      font-size: 12px;
+      color: #ffffff;
+      font-weight: 700;
+      font-family: "PMingLiU", "MS Sans Serif", sans-serif;
+    }
+
+    .retro-tab {
+      background: transparent;
+      padding: 0;
+      border: none;
+      font-weight: 700;
+    }
+
+    .retro-url-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #d4d0c8;
+      padding: 4px 6px;
+      border-bottom: 2px groove #ffffff;
+      font-size: 11px;
+      color: #000000;
+      font-family: "Courier New", monospace;
+    }
+
+    .retro-url-input {
+      flex: 1;
+      background: #ffffff;
+      border: 2px inset #808080;
+      padding: 2px 6px;
+      font-size: 11px;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .space-canvas-hero {
+      position: relative;
+      padding: 20px 10px 22px;
+      text-align: center;
+      background-color: #000000;
+      background-image:
+        radial-gradient(circle at 15% 18%, #ffffff 1.2px, transparent 1.8px),
+        radial-gradient(circle at 34% 8%, #ffffff 1px, transparent 1.6px),
+        radial-gradient(circle at 68% 14%, #ffffff 1.4px, transparent 2px),
+        radial-gradient(circle at 88% 22%, #ffff00 1.2px, transparent 1.8px),
+        radial-gradient(circle at 10% 56%, #ffffff 1px, transparent 1.6px),
+        radial-gradient(circle at 52% 45%, #ffffff 1.3px, transparent 1.9px),
+        radial-gradient(circle at 92% 62%, #ffffff 1.2px, transparent 1.8px),
+        radial-gradient(circle at 28% 82%, #ffffff 1.1px, transparent 1.7px),
+        radial-gradient(circle at 62% 88%, #ffffff 1.5px, transparent 2px),
+        radial-gradient(circle at 80% 78%, #ffffff 1px, transparent 1.6px);
+      border-bottom: 3px ridge #c0c0c0;
+      overflow: hidden;
+    }
+
+    .comic-starburst {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      padding: 24px 12px 20px;
+      margin: 0 auto 12px;
+      max-width: 95%;
+      clip-path: polygon(
+        50% 0%, 61% 17%, 82% 5%, 76% 26%, 98% 28%, 82% 46%, 100% 63%, 78% 69%,
+        86% 92%, 62% 81%, 50% 100%, 38% 81%, 14% 92%, 22% 69%, 0% 63%, 18% 46%,
+        2% 28%, 24% 26%, 18% 5%, 39% 17%
+      );
+    }
+
+    .mall-main-title {
+      font-size: 25px;
+      font-weight: 900;
+      font-family: "DFKai-SB", "標楷體", serif;
+      margin-bottom: 4px;
+    }
+
+    .mall-sub-banner {
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffff00;
+      text-shadow: -1.5px -1.5px 0 #ff0000, 1.5px -1.5px 0 #ff0000, -1.5px 1.5px 0 #ff0000, 1.5px 1.5px 0 #ff0000;
+      display: inline-block;
+    }
+
+    .space-nav-links {
+      position: relative;
+      z-index: 3;
+      margin-top: 6px;
+    }
+
+    .space-link-btn {
+      display: block;
+      margin: 5px auto;
+      background: #000080;
+      border: 2px outset #ffffff;
+      color: #ffff00;
+      font-family: "PMingLiU", "新細明體", serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 14px;
+    }
+
+    .space-link-btn.active {
+      background: #ff0000;
+      color: #ffffff;
+    }
+
+    .space-alien-left {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .space-ufo-right {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 2000年代土味主區：套用使用者上傳彩虹漸層＋Win98灰框 */
+    .space-body-panel {
+      background: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAHuAuQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyOiiiuc/uoUU8dqYKeO1BSHr1qVaiXrUq1MjOWxKlWEqulWErGRhIlWrCdKrrVhOlZSOaZYSrC1XSrKda5pHLU3J0qylV0FWYxWEjmmydKspUCCrCCuaRxzZYQc1YSoEFWUFcs2clRk6VZSq6CrKCuSZxVGTrViPoKgQVZQYGK5ZnJNk6VYTpUCCrCVxzOObJlqdOlQLVhK5ahxzJkqdagSrC1xzOSZKtSrUS1MtcsjlmSLUq9KiWplrmkccyQdqlFRCpRXPI45j1qQdKjWpB0rCRxzAdaeOtIBilFQcsxwpwpB0p1Q2ccwoooqbnDMKKKKdzjmFB6UUHpTRyTG0UUVZ59QaelMPSnnpTD0rSJyTGnrTT1px6009a2icUxrVGetSNUZ610ROSbGnpTGp56Uxq6oHHNjD0qM9KkPSoz0rphuccxD0qM96kPSoz3rrgcshh6VGelSHpUZ6V0wOeQh6VGe9SHpUZ712QOaQw0w96eaYe9dkDFjDTD1p5ph612QMZDT0ph6U89KYeldMDFjT1pp6049aaetdkCGIelMPSnE0010xIY000049aYetdMSWNPWmnpTqaeldMTNjD0pKU9KSt4gNpD1paQ9a6YkjT0pKU9KStogKTxSUUh6VoiGJSGlptWgQUHpRQelaIQ2iiirRQUUUUgPnrFGKfRgV82f602EAp4FIBTwKBiqOelSqPamqOalUVm2YyY5B7VYQe1RIKnQVlJnPJj1HtVhBx0qJRVhBxWUjnkyVB7VZQc9KhQVYUVzTZyzZMgqygqug5FWUFYSOSbJ0FWUFV4xzVlBXLM5JssIKsIKgSrMdc0zlqMnjFWUFV0qylckzhqMmQVZSq6CrCCuWZyTZOgqylV0qwlckzjmyZRU6VCtTpXJUOWZMnWrCdKgSp1rimcsyVetTLUSipVrnkckyRalXpUa1KvSuaRxzJB1qQVGOtSCueRyTHrUg7VGtSDtWEjjmOpwpo608daxbOWY4daWkFLUNnFMKKKKm5xTCiiinc45hQelFB6VojkmNoooqzz6g09KYelPPSmHpWkTkmNPWmnrTj1pp61tE4pjWqM9akaoz1roicVRjT0pjU89KY1dUDimxh6VGelSHpUZ6V0w3OaQh6VGe9SHpUZ711wOWQw9KjPSpD0qM9K6YHPIQ9KjPepD0qM967IHNIYaYe9PNMPeuyBixhph6080w9a7IGMhp6Uw9KeelMPSumBixp6009acetNPWuyBDGHrTTTjTT0rpiQxp6U2lNNNdMSWJTT0p1NPSumJmxh6UlKelJW8QG0h60tIetdMSRp6UlKelJW0QCmmlPSkrREMQ9aSiirQ0FB6UUHpWiJG0UUVaKCiiikB8/bTS7ak20u2vlrn+szkMVelSBTTlWnheadyeYRV5qVVNCrUqrWUpGUmCrUyikValVaykzCTHKvNWEXimIvNTotZykc82PQGrCio0FWFXiueTOWciRF561ZQVAoqwgrCTOWb0LEYqwg4FQRirKDgVzSZyTepMgqygqCMc1ZQVzTZy1GTRirCCokFWIxzXJNnFUZMgqwgqFBVhBXJNnHMlSrCCoUFToK5Js5JkqAVYQCoUqwnSuWbOabJUUVOgFRJU61xTZyTZIoqZajUVKormkzkmOXrUq1GoqVRxXNJnHPcetSCmAc1IKwbOabHDrUgpgFSKKwkzjmxRT6QCnAZNYtnFUFWnjoaQcCiobOOYUUUUHHUCiiig45gelNpx6U2mtzjqMD0php56Uw1sjgqMaaaacaaa1icc2NPWmnrSnrTT1raJxTY2mHpTz0phrpgck2MPemHpTjTT1rpgcc2NPWoz0p5phrqgcs2MPemHpTjTT1rsgcc2NPWoz0p5phrpgjnkxh7009KU009a7IIxkxppjU40w11QRzSGnrTKcaYeldsEYMaelNPSlNMPSuqmiAPWmnrQetNPWuyCM2xppppT1pp611RRA09aaeTTiabXTFEsQ000tNPWuiKMxp6009acTTa6YoYh6UlFIelbJEiUhpabWyQBSHrRmkrRIAoopua2SAKKKKuwBRRRRYAoooqwPCNtG2pdtKFr4+5/q9cYq1Iq805V6U8LzRchsaq81Kq0KtSqtZSkRJiKtTKtIq1Mq1lJmMpDlWp0XimqvNTovFZSZzzY5BVhV9qYoxip1UVjJnLNjkXmrKLUairKD2rCbOWbJI1qwq8dKjjAqwo4Fcsmck3qSRirEYqJBxVmMVzTZy1GSoKsIKiQVOgrlmzimyZRU6ColqdBXJNnLNkqCrCioUFWFHFck2ckyRBU61EoqwoHHFck2cs2SoKmQVGgHpU6gelcc2ckyRRUqio1qVa5ZM55jlFSjpUa1Ktc02cdQeOtSAUxalUZrBs45sUCpAKaBTx0rGTOObFAp4FJTgKxZyzClxQBS1DZxzCiiii5x1AooooTOOoNPSm049KbWiOCoB6Uw089KYa2jscFQaetNPWnHrTT1rSJxzGd6aadTT0reJx1Bh60w081GeldMDjmxpph6U496YeldMDjmxp60w089ajPSuqByzY00w9Kce9MPSuyBxzGnrTDTz1qM9K7II55MaaZTj3ph6V2QRjJjT0pppx60w11QRjIYaaetOPWmV2QRjIaelMPSnE0wmuumZMQ9aaetKTzTSea64ozY00w9Kcaaa64okaaaTTj1ph610xRLA0w9KcetNNdEUZoaaaTTj1ph610xQwpppT0pK2SJEPWkopD1rVIBKKKQ9a1SASiiitkgEzRmkoqwFzRmkoosAuaKSigDxTaacFqTZTgtfEuR/qvzkYWnBalC04LUOYuYYq81Mq+1CrzUyrUORm5DVX2qZVoVamVahyMZSEVanVaRV5qZVrOUjmnIVFPep0WmotWEWsJSOaTHItWEU0xF5qwi1zzkc05D0FWFXimIKsKvArmlI45S1HovNWkXioUFWYxxXPUkctSRIi81Mi01BzU6D2rllI45y1HotTqtMQVYUVyTkc05DkXmrCLTEAzU6AVyTkck5D0FToKjUelTqK5Js5ZsetTIKjUVOgrkmzlmx61KtNUVKorklI5pMVRUq0xRUqiuaUjlmxVqVRSKtPArFs5JsUAU8dKRRTwKxlI45sWnAUgFPArFs5KgYpuKdiis2zjmFFOxTSKLnHUA9KbTqMUXOGoMPWmmnnpTD0rSLOSoxp60w9aeaaRWyZwVGJTD0p56Uw1rHc46jGHvTD0pxphrpgcFRjTTDTjTDXRA45sYelNPWnGmGu2BxzY09KjannpTGrrgckmRtTDT2qM9a64HNJhTDTiaYxrrgc8mMNMpWNMNdkEc0mIelMJpxNRk12QRlJgelRmnk1GetdkEYtjTTT1pTTT0rrgjNjT0ptKaaTXZBECHpTD0pxNNNdMEJjTTTTj1ph612QRAhpppaaetbxQDT1pp604mm10RQBTT1pSaStkiRDSUUhNbRQC02ikJrdIdgPWkpCaStEgsFFFFNIdgoooq0g5QoooosgseR7aUJU2ylCV+duR/qXzEYSnBKlCU4LUuQcxGq81Kq0qrUqrUORjKQ1VqZV4pVWpAvtUORjKQgFTotNROasKtZykYSkCrU6LSItTKtYSkc0pDlWrCLTFX2qwi1jNnPUkPQVOq8dKai1Oo46VzSZxyeo9RVlBx0qFFq1GvHSuebOaox6Dmp0FMQDPSp0UcVyzZxzepIgOanUUxBzU6iuSbOabHoDmp0BqNRyKsIOK5Js5Jsei1MopiiplFck2cs2PUVMgpiiplFcs2c02PUVKBTVqVRXJJnNJiqKlUcUxalA4rmk9TmmxwFOApKkUVhKRyzYoFOxQKcBxWMpHHMAKcBRinDrWTZzT2EoxTqTFTc45iUUuKSi5x1BpGKKdTaDhqDaQ9acaaa0TOGoxhpp6U49aaa2TOCoxh60w089ajPSuiJx1GNNMPSnHvTD0rpgcFRjTUZp570w9a6YHHNjDTDTjTT1rsgcc2MJphp56Uxq6oHJJkZphpzUw9a7YHNJjSaYxpxpjV2wRzyYxjUZNOamGuyCOaTEJphpxqM9K7IIybAmoyaeelRmuyCMWxCaaaWmnrXXBCY09abTj0ptdkEQNpppx6U09K6YIQ09KbSmmmuyCIEPSmHpTj1pprpigGmmk049aYetdMUAUhpaaetbJDsB6U2lPWkrWKCwmaaTSnpTa2SGBNJk0h60VaQC5ozSUU0hi5ozSUVaQC5opKKdgseZ7KUJU2ynBK/L+Y/wBQechC04LUoSnBKOYTmRhOKkVacE5qRVFRKRlKQ1UNSheaeq1IFrNyMHIaq+1TqvtSKvNTotYykc8pAq+1TqtIi1Oq1i5GEpAq+1TotNVasItZSkcs5CotTotIi1Oq1zykc05DkFWEFRqtTotYSkck5D0FWEFRotWFWuaUjmmx6Dmp1X2piLzUyiuOcjmnIegOanQUxFqdF4rlnI5JyHqKmUUxRUyiuScjnmxyip1HFRqKmUVyTkc02KoqZaYoqVRXJORzSY5RUyjimKKlUcVyyZzSYAVIBSAVIBj61hKRzyYAU8cCgDPNLgVhKRzTDFLS4pcVlzHFUEApcClxRilzHHMTApp606kNUpHHUY09aQ9KU9KQ9KtM4KjGHpTT0px6U09KtHBUkMbrTD1p7daYetbo4KkhlMNPPSmNW8DiqyIzTD0pzUw11wPPnIaetRmnmmNXZA5ZyIzTKc1MNdcDinIaelManE0xjXXBHJNjGph605jUZNdkEc02NNNNKTTCa7aaOaTGmmHrTiaYTXfTRhJiGmGnE0wmuqCM2xrUw04mmV2U0Q2FMNLmmk12wiZDWppOKUmmV2QiAHpTD0paaTXVCJAhppNKTTa7IRAQ9KaelLTSa6YxHYQ00mlJptbRQWCmnrRSE1vFDA9aSkJpK2SGFBpM0laqJVgopM0ZrZRCwlFJmjNNRKsLRSZozVqIWFopM0UcoWOF2UoSptlKEr8g5j/TTnIQlO2VMEpdtHMS5kQTmpFSnhPapFXmolIzlMaqVIFp6rT9tZuRg5DFXmp1WhVqZFrKUjGUgVanVeKRVqdVrJyOeUhFWp0WmqtWEWsZSOachUWp0WmotTotc0pHNOQ5VqdFpiirCCsJSOWbHItWFXio0HNTqK5pSOabHKOanUUxBzU6gVyzkc05DlHNToKYq81Og4rknI5JyHKOamUUxRUyiuScjCTHqKmUcVGoqdRxXJORzyYKOamUUxRzUyjiuaTOeTFUVMo4piipV6Vyykc0mKBTgOeaXFKOlc8pHPJjgKUClAp2KxlI5pMTAoxTqKycjlmJilwKUCg9KXMcdQZim08001SZw1GMpCKcaQ9KtM8+oyI009Ke1MPSuhHn1GMbrUZ61I3Woz3reJwVGMNMannrUZreBxVWRtTDTzUZ6V2wPOqMaaY1PPWozXXA5JsjamGnmoyeK7IHHNjSajY05qYxrtgjmkxjGmE05qjJrsgjlkxCajJpxNMJrtpo55MaTTCacaZXfTRg2ITTCaU0012QRm2NJplKaaa7YRIbAmmE0p6U012wiSNJplKaaa7IRASmk0ppprqhEgQmm0p60w9a7IRAKaTSk0010xiWhCabSnrTD1raMR2DNITSk02t4xKAmm0UhNbKIWDNJRSE1qolBmjNJRWyiAmaM0lFNRKsLmjNJRVJBYXNFJRTsFjldtKFqbZTglfiTmf6TOZCFpwWpQlOCVPOTzkQWpFWpAtOC+lS5kOQ1VqQLxTlT1qULUOZk5kap61Mq+1KFqVVrJyMpSEVTmplXmlValVaxcjnlIFWp0WmqtTotZTmc05CopqdFpqrU6rXPKRzSkKq+1TKOKRVqZVrCcznlIEU1OopFWplFc05nPOQ5BU6imIKnUVyTqHLOQ9RUy0xRUyiuWdQ5ZscoqZRTFFTKK5pyMJMcoqZRxTFFTKOK45yOaTFA5qVRTVFSqK5ZyMZMUCpQKaoqVRxXNKRzSYAU8CkAp4FcspGMmKKdilAp2PasXI5pMbRTqKm5xzG0U6ii5xzGEU01IRTGFNM4qrIz3pp6U4009K2TPOqMYelRnrUh6VGetbxkcFVjGph6081Ex5roizzakhjVEakY8VExrrgcFSQ1qiJp7Goyea64HBUkIelRE09jxUTGuqmtTjnIQ1Exp7GomNd9NHHOQjGoyacTUZNdtNHPKQhqNjTiajJ5rvgjllIaTTSaCaaTXbSic8pDSaaTQTTSa7oRMXIQmmmgmmk1204kuQhNNoJppNd9OJDYhppoJpCeK7IRJuIetMJpSaaTXZCIXGmmmlJppNdUIiGnrTaUmm5rshEsQnNIaM0hNdEUNDT1ptKTTc10xiWBNJRTSa3jEaQUhNBNJmtlEtIKKTJpM1qohYCc0UmaTNWkOwUU2ir5S+UdRTaKOUOUdRTaKOUOUyNlKEqbZSha/BOc/0X5iEJTtlTBaXbU84uYi2U9UxUm2nqtJzJchipUgWnqtPC1m5mTmMC1Iq04LUqrWTkYykIq1KFpVWpQtZOZzykIq1Mq0KvtUyrWM5mEpCqtTKtIi1OoGKwlM55SBV5qZRTVFTqtc85nPOQKKmUUirzUyrxXNOZzzkORfaplHtTUWplWuacjmkxyjpxUyimKKlA5rknI55MeoqZRTFHFSoveueUtDnkyRRUyio1FTKK4pyOeTHKOalUUwVKo4rllIwkxVFSqOKatSqOK5pSOeTACngUAU4CsJSMZMUCnYoAp9Yykc0mMxRinYoxU8xzTG4oxS4oo5jimMIpjCpDUbVqmcNVkTVGelSNUZrVM82o9Rp6VE1SnpUTVtE4KzI2qJjzUjVE1dcDy6rGE8VETUhqI11wPPqSGseMVExp7GomNdsDz6khCaiY09jxUTV100cU5DSaiY809qjbrXfTRxTkNJqMmnMajNd1NHNKQhNRk04moz1rvpo55SEJphNKaYa76KMJMQmmE0pphrvgjNsQmmk0HrTSa7acSGxCaaTQTSHpXfTiS2ITTSaDTTXZBBcQmm5oNNrshEAJppNFIetdUIlDSabmlNNrshEtBmmk0Uh610RiNDSabmlNNrpjEtBSE0lITW8YmiQE0lBNNrZRLSDNJmkoJxWqiaWDNGRTaKtRDlCikzRmtuUuwtFJmjNHKFhaKTNFHKFiDbS7am2UbK/m/nP9B+ci20oWpdtOCUc4c5GEp6pxUgWnBaTmQ5jQtPC08LTwtZuZm5jQtSKtOC1Iq1lKZjKYirUgWnKtSBaxdQxchFFTKKaq81Mq1lKZjKQqipVHNNVamRaxlMwlIcoqZRTFWplWueUjmkx6iplFMVamVa5pSOeTHKKmUU1RUqiuecjnkxyiplFMUVKormlI55SHqKmUCmKKmUVyzmYSY5RUqjimKKlUcVxzkc0mOXrUq0xRzUqiuaUjFsctSqKjUVMormkzGTHAcU4CgCnAVhKRjJiinUAUuKwcjFsTHtRj2p+DSYqEznqbDCOKaetPIphq0zzaj1GNUTdalaom61rGRwVWMaom61IxqJjXRE82qxjGoWqRjUTGuiB51WQ1jUTdaexqJjXZA8yrIY1RNT2NRMa6qZ51WQ1jUTGnMaiY1300ebUkIx4qNqUnio2auymjinIRjUTHmnM1RM3Nd9NHHOQE1GxpSaYxrupI5ZSGk0wmlY1GTXpUomMpATTDSk0wmu+nEwchpppNKTTM1304kOQE000ZppNd1OJFwPWmHrSk00mu+nELiGmnpQTTSa66cQQhppoJpua76cC0IetNJpSaaTXTCJURp6UlBNNzXZCJrEKaTS5ppNdEYlJDT0pKCabmumMTRIKQmkpCa3jEpICaSkJpK2jE2UQopMmkzWqiUkBOaKTNJn3q1EtRCikzRmtOUrlFopM0Zo5Q5WLRSZoo5Q5WWtlLtqbZS7K/l/nP765kQbKULU2yl2UucXORhacFqQLTwtJzIdQYFp4WnhKeFrNzMnMaFqRVpwWpFWspTM3IRVp4FPC08IKxczJyGqvNTKtIF5qVVrKUzGUhVWpVWkUVKo4rGUzCUhVXmplWmKOamUVhKRzykOVamVaYoqdRXNKRzyYqjmplFMUVMorCUjCTFUVMo4piiplFc05nNJiqKmUUxRUq1yzkZSY5RUyjimKKlA4rjnI5pMcoqQCmqKkUVjJmTY4CpVFMUVKormmzGTHAU4CgdKcK55SMZMUCnYoAp+KxbMWxuKCKdgYpD0pJnPUZGwqOpGph61omebUZE1QtU7dKgatYnn15EbVCx5qVqhbrXVA8mrIjY8VExqVulQNXTA8yrIYxqFjzUjGoWNdkDzashjHiomNPY1Cxrspo8+rIRjUJPNPY1Ex5rvpo8ypIazVEzU5jxUTGu+mjinIGaomanMaiJ5rvpI45yAmmMaUmmMa76SOWUhrGmE0rGoya9KkjFyFzTCaUmmE1300ZOQhNNzQaaetehTiS2GaaTSE5pDXfTiFxCaaTQetNNehTiFxCaaTSnpTD0rspxLQE03NBppNd1OJaDNNNLTT0rqhEqIhNNzQaQmuyETWImaaaXNNJrojE2SEJpuaDTc10xiWkJmkJpTTa2jE1SAmmk0E0hNbRibRiJmkzSUE4rVRLUQzRkU2jIq1EtRDPvRn3ptFacppyjs+9Gfem0ZFHKHIOz70U2ijlDkN3b7Ubam20ba/kvnP7o5iLbS7fapdtLto5xc5GFpwWpAtOC1LmZuQwLTwtSBacFqHMhyGBakVacFp6rWLkZOQirUgFOVaeFqHIhyGqtSqKRV5qVVrKUjCUhFFTKKaq1Kq8Vi5GMpCqOamUU1V5qZVrGUjnlIVRUqimqtSqvFc0pGMpDlHNTKKYo5qVRXPKRzyY5RUyimKKlUcVzSZzSkOAqRRTQOakUVzSkZuRIoqUCmKKeOlc0pGMmPWpFpi1IOlYSkYtj1qUDio161KOlcspGMmOFPFMpwNYyMZSJBTqYDTs1izGUhT0phpSaYTVI5KsxGqJutSMahY1SPNqzGseKhY09jULGt4HmVpjWqFutPY1CxrqieXWkMbpULGpGaoGauqCPLrTGsahY09mqFmrtpo82rMaxqFiKc5qBjXdSR5laoIzVCzU5jULHmvQpo82pU1BjUZNBPFRlq76SOScxSaiJ5pxaomNelSicU5gWppNNJppNd1KOpzSkBNMJpCaaTXpUomLkBNNJpCaQmu+lEjmA0lJmkJr0qcQ5hCaaaCaaTXoUoC5gPWmHrSk03NehTgO4lNNLmmk1104FoaelJQTTc1304msQPSmHpS00mumETSIhppNKTTa7IROiKEzTSaCaQmuiMS4oQmm5oJpua6YxOmMRaaaM00mtlE1UQJppNITTc1tGJtGItITRk0hNaqJqohSZpCaTJq1EtRFopu73pM1fKaco7NGabmk3e9HKw5SSim7veijlYcp1m2l21LtpQtfx3zn9r85DtpdtTbfajbS5xORHtpwWpQlOC1DkZuQwLTgtSBacFqHMhyIwtSKtOC09VrNyMnIRVp4WnqtPC1DkQ5DFXmpVWgLzUiispSMZSALUqrxSKKkUVjKRi5Aq81Mq01RUqisZSMZSFVamVeKYoqVa5pSMZSBRzUyimKOalUVjKRzykOUVMo4qNRUq1zTkc0mPAp6ikFPWuaUjNsetPFNFOHWueTMJSJFqQdqYvSpB1rCTMZSHrUlMWn1zSepjKQ4c0oNNHWlqWYSkPBp2aYOlFZMwlIUmmk0E8UwmqRw1ZgxqFjUjGoWNUjzakxjGoWNSMagY10QPNrTGsagY1IxqFjXXA8ytMjZqhZqkc1Axrspo8mtMazVCzU9jUDGu2CPNrTEY8VCxpWaoWau2kjy60xGNQsacxqFmr0aaPPnIRjUZalY1ETXo0onFOYpaoy1KTUbGvSpROScxc00mmlqaWr0aUTCUgJppNITTN1elSiYuQpPNNJoptehSiRzMUmm5oJppNejTiPmAmmk0E00130ojTEJpuaDTa9KnHQtC5ppNLTTXVTibREJppNBpDXfTibRG5ppNKaaa6oRNooQmm0GmmuyETpigppNFNJrojA2jEQmm5pTTa6YxOqMRM00mlPSmHpWqibxiBNNzQaaTWyibqIuaQmkpCa1UDRRAmkJ96Qmkq1AtRFzSZ96bRV8ppyi5ozTc0lHIHIS5NFMyKKOQrkO+20bal20u2v4n5z+xOciC+1KF5qXbQFo5xc40LTgtPC04Ck5EOZGFpwWnhacBUORDmNC08LTgKcBWTmZOQAU4LTgKeBUORm5DQvtUiigCpAKyczKUgVfangUqingVk5GMpABzUoFNA56VIBWUpHPKQAVKtNAqRRWLkYykPUVKBTFFSCuecjCUhw61ItMAqVRxXNKRi5Dx0p4600U4VhJmUpDxTxTRTxWLOeUh4p4pgpwrCRjKRKKeDUYNOzWEjmlIfRTaM+9Q0YTqEmRRTN1G6pscsqwpPFRk0FqjLU0jjqVBS1RsaC1Rlua2jE82rUEY8VCxp7NxULtXRCJ5tWoMc1Ax5p7NULNXVCJ5VWoNdhUDtzTnY1A5rspxPLqzGu1Qs1Kzc1EzV3wieVVmNc1CxpzNULNXbTiebVmDGoWNOZqhZua9CnE4akxGNRk0rNURavQpROGcxSajY0paomNerSjoc0pgTz1pC1NJppNelRgYymOJpuaQmm5NelTgZOY6kNJn3pCa9ClASkB9KSkJpM16VKBakFITRmmk16NOA0xp6UlBNNzXfTgbJhTTS5ppNdtKmaxY09KSgmm5ruhTN4hTDS5ppNdMIHRFDSaaTSk0zNdsIHTFBTSaM00mumMTqihDSZpCabmtlA6YxDNNNGaaTW8YnRGIGm5pCaTNbKJ0xiLSE03NITVqJooCk0maaTSZq1E1UBaM0zIozVKJooC0U3PvSZqlEtQJM0VHminyD9menbaXbUu0Uba/hTmP6u5iPbS7ak20u0UcwcwzbShak20oWpcjNyGBaXFSBaXb7VDkQ5DQKcBTgtPC1m5EOQgFOxTgKcBUORm5DQKeopQKeAKhyMpSFUU8CgCpAKzcjCUgUVKBTQKkFc7kYykAFSgU0CpAKxlMxlIUCpAKYOtSCspMxlIcBUiimCpB0rmkzGUh46U4U0U8Vk2YSkPFOpo7U4daykzmlIcKdTaUVkzGUh4NOzTBS1izmlIfkUZpMikzSOapIdmk3U2kzQkcNSYrNxUZalY1ETVqJx1Z6ClqjLUpNRFua2ijzaswZuKgZqex4qBjXRFHm1qg1mqBm5qRjUDGuqETyatQaxqBzTnaoHbjrXZTiedVmMZqhZsUrNUTGu+nE8qrMazdahZqcxqFjXdTiedVmIzVEzc05jULHmvQpROGpMC3FRlqVjUZNelSicM5ilqjJoJphOK9WlHQ5pTHZFNNJmmlsmvQoxM+YcTSZFNJpMmvUpRFzBkUhNFNr0qUBKQpNNyKD1o969OlAtMM00mlppr0acDSLEJpuaDSV304GyYmaaTS0013UoG8BCabmg0ldsYnTEQmmE049KYa6oQOqKGk0wmlNNPWuyEDqghpNNJpSaYelbqJ2QQE00mg00mtowOqMRCaaTSE001tGJ1RiBNNzQetNzWyidMYC5pCabmkJq1E3jAUmm5pCfWkzVqJsoC7vekzSUmapRLUB2aTd702jNWolqA7PvRTMiinyj9meu7aXFSbaMV/AXOf01zEe2lC1JtpdtLnDmGgU4CnYpQtDkQ5DQKXAp4WlxUORLkNxTgKXbTgtZORDkAFOApQtOC1LZi5ABTgKULTgKhyMnIUCngUgFPAqHIxlIUVIKaBTwKxlIxlIcKeOtNFPArFsychwp4600U4VjJmMpDxTxTRTh0rGTOaUiQU4UwdaeOtZMwlIeOlOpgpwNZs5pSH0oOKbk0ZrKxzymPopuaXJosc0pjs0mabn3pM0rHNUmPyKTNM3Um6ixwVJiseKiJpzNxURatIxOGtUAmomPNKzVGzVsoHnVKgjHioGans3FQs1bwiedWmNY1C5pzNULNXZCJ5VWZG5qBzUjmoGNddOJ51WYxzUDHmpHNQMa9CnE8qrMaxqFjTmaoWau6nE8+pMGNQsaVmqJmr0acDgnMCaYTTSeaaWr0qMTjnMcTTCaQmm5r1KUDmlMCaTJoor06UDPmCm0E5or1aUA5gpD1ozSV6VKARYUUU3NelSgbJhTadTa9ClA1iIetIelKetIelelTgdERhpppx60w9a7IQOmCGnrTe9ONNrthA7IIbTTSk00muuEDrhEaaYelKTTCa6YwOyERDTCaUmmE10RgdcIiGmE0pNMJraMTshAQ00mgn3phNbqJ2QgBNNoJppNaKJ0xgGfekzTSaQmrUTojTFzSZ96aTSZq1E2jTHZpKbu96TNXymqpj8ikzTN1G6nylqmPzRTN1FHKP2Z7Vt9qXFSbR6Uu2v8APPmP6E5yPbRtqXaKMD0o5g5/MaBShafilAqXIhyGhaXFOxS4qeYhyE20oWnYpwFJysS5CBacFpQKeBWbkYuQgXinAUo6U4Cs3IzchAKcBSgUoFZuRjKQoFOApKeOtZuRjKQ4CnAUgp1ZNmLkOpwpvenioZhKQ8U6mjtTh1rGTOeUh1OFNpRUM55SHjrTqaOlLkVJzSkLmjNNoqLHLOY/NLkUzNGRRY5pTHZpCaQmmk07I5qkwLUm6mk03PvRY4JzHM1Rs1KTxUbGtYI4K0xGaombmnMaiY10JHnzkNZuKhZqexqFjXRCJ5tWY1mqFmp7GoWNdkInlVZjHNQOakc1AxrrpxPOqzGMagY1I5qFq76cTyqsyJjULGpWqFutd9KBwVJjGNQsalbpUTda9GnE4JzGE00mlppr0qETmlIaTTc0p6UlevSgYtjs00miivTpQI5gozQelNr1aUBcwUUUh616VKBaYlFFFelSgbRYU2nU2vQpQN4iHrSHpSnrTTXpU4HVAYTTD0pxpprthA6oIaaaacetMNdkIHbBDSaYTTj1qM9K64wO6CGk0wmnGmGumMDspxGk0wmlNMJrVRO6ERpNMJpxqMmtoxO2nAaTTSaDTCa3UTuhACaaTQTTSa0UTqhACaaTSE0hNWonVGApNNzSE0matRNowF3UmaZk0Zp8pqqY7dSbvrTc0mTRylqmP3fWimUUco/ZnveDShafilwK/wA6OZH7bzDMUbTTwKXFHMg5hmKXFOxS49qzciXIaB6UoFOxS4qXIhyAClA5pce1Ox7VLkRKYmKdigDjpS49qnnM3MUCnCkpwFS2ZuQoFOAoApcVDZjKQoFOFJTgKxbMZSFHSnjpSAUuKhmEpDhTxTQKcKzbOeUhwpRSDrS1DOaUh1FFFSc8pDqXNNBpaDmlIUGlptLmkc85gTSE0E00mlY45zFzSE5pM0E07HJUmIaYTSk0wmqscFSYpPrTGNBPvTCe9axicVSY1jURNPJqImumMTzakxjGomNPY8VExrppxPPrVBjVC1SMaiY12QgeXUqELmoWPFSvUDHFdtOB59WZG9QNU7VA1d1OB5dWRE1RNUrVE1ehSiefUZG1RN1qVqibrXp0oHFNjDTacetNNehRhqc7Y2kPWnHrSV61GBDY2iiivTowMhtFKRmkr1qUACkPWlor1KUC4jaKKK9WlA2iIetIelKetIelehTgdEENpp606mnrXfTgdkENph6U89KYa7oQOymhh702lNNNdkIHfTQxqjNPPSozXVGJ3UojT0qNutPJqNjzXRGJ6VKA09KiJp7Hioia1UTupwAmoiaeTUTHmtowO+nAQmmk0E0wmtVE7IUxDTSaCaYTVqJ2Qpik00mk3U0tWigdcKQpNNzTS1IWq1A3jRFyKNwqMmjNVymqpD80mRUeaM0cpapEmRRUeaKOUfsj6IwaMVJtowK/zW5z9Z5hmDS4p+KXb9KOcOYbijFPwKKTkZuQ3FLinYpcCobM3ITFKBSgUo61LZEpABz1pcUtKOlS2ZuQlOAopRSuZuQoFOoFOHSocjGUgpwFIBThUNmMpCgU6kHSnDpUNmEpCjpSjpSDrTqRzykFOptKKhnNKQtKDmkoqTnlIdRRRTOWcwzS5puaWg5ZzAmmk0ppp60WOKcwyaQmm5oq0jlqTEJphNKTTDWiicFSYhNMJpxPFRk1tGJxVJiMahY809qjauqMTzak9RrHioWNSMahat4I4K0hrGoWPNSNURrthE8yrIjY8VC9StULdK7acTgqSImOKibpUr1A1d9OJ51RjGqJqlbpUTV6FKJxVGRtUTdalaomr1KUDiqMYetBFKelJ2r0qMDnGnmm06kNetSgQ2JSEUtFenRgSNooor1qMAExSU6kNepSgXESkxS0HpXq0oG0Rh60h6UpGaQ16FOB1wQ2mnvTqae9d9OB2wQw9aYaeajPSu6EDtpoaaYace9NPSuyEDvpojY1ETT2qM1vGJ6NKI0mo2NPNRNXTGJ6dKIxjUZNPaojWiiejTgITUTGnk1ExraMT0KcBpNNJoJ5phNaqJ3QgITTCaCaaTVqJ2wpgTTS1ITTCatI6oQFLU3dSE00mr5TojAduozUe73pNxp8puqZJmkz70zNJu96OUtUiTPvRUe73oo5R+zPpfFGKfRX+ZVz7/mGYoxT6KLhzDaMU7HtS4qWyGxMUUuKXFQ2Q2FFOxRSciJSAdKKcOlFTzGTkIBTh1oAp4FJszcgp1A6UVLdjFyFFLRSiouYykLTh0po606g55SClFJSiszCUhaKKKDmlIdRRRQc05BRRRQcc5BRSZozTSOacwJpKKTNWkcU5CU0mlJppNWonLUkNJphpSaaTW0YnBUkNPSoyaeTxURNbwicNSQjVG1PJqJq6Yo8+pIYTUbU8mo2rphE8+pIjaoz3p7Uw9K7IROCoyJqhapWqJutd1KJ51RkTVE3WpWqJutehTicVRkZ61GakNMNehShqcMyI1GelSNTDXqUYHLMYetNPSnEUlenSgYsaelNp1IRXrUYEMaRSU6kIr06MCLDSKMGlor1aUAG0UUV61CmaRG0UpGaSvUpQOiKDFNNOpp716NOB0wQw9KQ9KU9KSu+EDvghjdKiapW6VE1dtOB3UkMaomqRqibrXXGB6VGFyM1G1SE1ExreMT0aUNRhNRk0rGoya2jE9WlARjULU9jUTGtoxPRpQGsaiY805jUTHmtlE9KlTEJpjGgtTGarSO6nTEJphNDNTC1aKJ306YpNNJppamlqpI64UhSaaTTS1Juq0jpjTAmjPvTM0bqfKbqkOzSU3dSZo5S1SH0UzNFHKP2R9RYNGDT8CjAr/L3mPqbjMGjBp+BRgUcwcw3BpcUtLik5EuQmKXBpaKlshyFwaMGlopNkSkABxS4NKOlFTdsylIMU4DFFA602zGUhQKWiioZi5BTqQUvepuYykKOlLRSjpRc5pSEpRSUopGEpC0UUUHNKQuaM0lFBzTkLmjNJRQcc5BmkzSUVokc05BSZpCaK0SOKchCaaaWmE1rFHLUkNJppNKaaa2jE4KkhpPFRk08nioz1reKOGpIaTUbdaeelRtXTCJ59SQw0xqeetRt0rshE4qjImph609qjPWuyETz6jI2qJutStUTda7qUTiqMiaom61K1RN1r0acTiqMYaYaeetMNejSgckiJqYakNMPSvVpQOWZGetIacRTT0r06UDFjTSU49KbXq0oEMQ0lKelJXqUYBYQikp1Ia9WlDQLCUhFLRXrUI6FJDaO1FBr06MTrihtNPenU0969KnA6KaGHpSHpSnpSHpXfTgd9NEbVEakbpUTV104no0Y6DD0qJqkaomNdUYnp0IkZNRMakaoWNbxietSgRMajJ5pz1ETWyietRpiMeKhY09jULGrSPTpUxGNQsaexqFjzWyienSpiE0xmoJpjGtEj0KdNCM1RlqVjUZNUkd9OmhS1NLU0mmk1aidcaYpam5pCaaTVpHTGmhc0m6m5pM07G6pDt1GaZn3pMiixapj930opmRRRYfsj6vop2BRgV/llzHptjaKdgUYFK5DkJilxRS4ouS5CUuKWii5DkFFLilxU3M3IQCloxS4p3IbFoooqbmMmKOtLRRQYthRRSgYqDGTFooooOaTClFJSimc8pC0UUUHNKQUUUUJHNOQU2gnNFWkcc5BTT1pSaSrijnnIQ0lFITWqRxTkIelRk04nimGtYo4qkhD3php5ph610xRxTkNJqM9KeelMNbQRw1JDD3ph6U40011wicE5DDUbU81G1dlOJxVZETUw9ae1RnrXbCBwzZG1RnvUjVGe9dtKJxTYw9KjbrUh6VG3WvSpROObIz1ph70800ivRpROWRGetMp5pp616tKOhhIZimnpTqaa9OhEykhhpD0pxpterTjoZtDaD0oPWg9K9ShAdhtNp1Nr1qMR8op6UlFIelenSRrGIlFFNr1aUTqjEU0w0pPFMJr0qaOqnEDTDSk0wmvQpo7qcBrdKhapGPFQsa6oxPSowGMahY1IxqFjzW8Inr0IDGNRMaex4qFjXRGJ61GAxqhY1IxqBjWyR7FGA1jULGnsahY1SienSpiMahY05jUTHmtkj1aVPQQmoyaUtURatFE9GlSFJqMmlLVEW5q+U7qdMUmkJppamlqpROuFEUmm5ppak3VXKdMaIuaQmmZo3VVjdUh2aM0zdSZosaKkP3e9FRZop2D2Z9d49qMe1Oor/Ki5LkNx7UY9qdRRchsbRjNOwKKLkuQYoop2KLkOQmDRiloqbmbYUuDS4ooIbExS0UUrmMpBS4oFLQYuQUUUUGMpCgUtFFM5pMbSikpRQc8pC0UUUHNKQU0miirSOacgozR2ptWkcc5BSGlpp61aRyTkB6U09KU9aQ9K2ijjnIYaaac1MreCOOchD0NMNOPemGumKOOchp60w040w9K2gjhqMaaYelOPemHpXXCJwVJDGqNqkPeo2rrpo46rImqM09qYetejTicUmMamNT2qNu9dtOJxzYw9KjbrUh6VG3WvSpROObGHrTT0px600969GlEwZGabTz1plerSjoYSGGmmn009K9GgjNjD1ph608009K9WkiBh60HpSnrSHpXq0Y6DQ2m06m16tCJokFNNOPSm16dKJvGIh60lFIeterSR1QiNJ4phNKelMJrvpo7acAJqMmnGmHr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') center/cover no-repeat;
+      padding: 12px 10px 14px;
+      color: #000000;
+      font-family: "PMingLiU", "新細明體", "DFKai-SB", "Times New Roman", serif;
     }
 
     .alien-popup-bar {
-      border: 1.5px dashed #a3e635;
-      background: #120829;
-      color: #f3e8ff;
-      padding: 12px 13px;
+      border: 3px ridge #ffff00;
+      background: #000080;
+      color: #ffff00;
+      padding: 10px 12px;
       margin-top: 14px;
-      font-family: var(--font-mono);
+      font-family: "PMingLiU", "新細明體", serif;
     }
 
     .mall-wallet {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      margin: 12px 0 14px;
-      font-size: 11.5px;
+      display: table;
+      width: 100%;
+      background: #ffffcc;
+      border: 3px ridge #808080;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #000000;
     }
 
     .mall-item {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      padding: 13px;
+      border: 3px ridge #dfdfdf;
+      background: rgba(255, 255, 255, 0.28);
+      padding: 10px;
       margin-bottom: 10px;
     }
 
     .mall-item-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
     }
 
     .mall-item-title {
-      font-weight: 800;
-      font-size: 14px;
-      color: #e9d5ff;
+      font-weight: 900;
+      font-size: 18px;
+      font-family: "DFKai-SB", "標楷體", "Times New Roman", serif;
+      color: #000000;
+      text-shadow: 1px 1px 0 #fde047, -1px -1px 0 rgba(255, 255, 255, 0.7);
     }
 
     .mall-item-price {
-      font-size: 11.5px;
-      color: #a3e635;
-      font-weight: 700;
+      font-size: 17px;
+      font-family: "Times New Roman", serif;
+      color: #000000;
+      background: linear-gradient(180deg, #fff59d, #eab308);
+      border: 1.5px solid #000000;
+      padding: 1px 6px;
+      font-weight: 900;
       flex-shrink: 0;
     }
 
     .mall-buy-btn {
       width: 100%;
-      min-height: 40px;
-      margin-top: 8px;
-      border: 1px solid #a3e635;
-      background: rgba(163, 230, 53, 0.12);
-      color: #a3e635;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
+      min-height: 38px;
+      margin-top: 6px;
+      border: 3px outset #ffffff;
+      background: #c0c0c0;
+      color: #0000ee;
+      font-family: "PMingLiU", "新細明體", serif;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: underline;
       cursor: pointer;
     }
 
+    .mall-buy-btn:active {
+      border-style: inset;
+    }
+
     .mall-buy-btn.bought {
-      border-color: #6d28d9;
-      background: rgba(109, 40, 217, 0.2);
-      color: #c4b5fd;
+      background: #ffff00;
+      color: #ff0000;
+      border-color: #ff0000;
     }
 
     .mall-log {
-      border-left: 3px solid #e879f9;
-      background: rgba(232, 121, 249, 0.08);
-      padding: 10px 12px;
-      margin: 10px 0 14px;
+      border: 3px groove #ff00ff;
+      background: #ffffe0;
+      padding: 8px 10px;
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #000080;
+      font-weight: 700;
+    }
+
+    .review-box {
+      border: 2px inset #808080;
+      background: #ffffff;
+      padding: 8px 10px;
+      margin-bottom: 8px;
       font-size: 12.5px;
-      line-height: 1.6;
-      color: #f5d0fe;
+      line-height: 1.5;
+      color: #000000;
+    }
+
+    .hit-counter-box {
+      margin-top: 10px;
+      padding: 8px;
+      background: #c0c0c0;
+      border: 2px inset #808080;
+      text-align: center;
+      font-size: 11px;
+      color: #000000;
+    }
+
+    .hit-digits {
+      display: inline-block;
+      background: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      letter-spacing: 3px;
+      padding: 2px 6px;
+      border: 2px inset #404040;
+      margin: 0 3px;
     }
 
     /* CRT 掃描線與暗角（僅崩壞後顯示） */
@@ -2884,7 +3207,19 @@
         });
         document.getElementById("replayBtn").addEventListener("click", () => {
           audio.playPaperClick();
-          renderIntro();
+          try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("reset") === "1") {
+          localStorage.removeItem(CODEX_STORAGE_KEY);
+        } else if (params.get("demo") === "7") {
+          localStorage.setItem(
+            CODEX_STORAGE_KEY,
+            JSON.stringify(["A_GROUP", "B_GROUP", "Z_GROUP", "SECURITY", "RND_TEAM", "REGAN", "NAMHAE"])
+          );
+        }
+      } catch (_) {}
+
+      renderIntro();
         });
       }
 
@@ -3196,45 +3531,45 @@
       /* 9) 8/8 最終彩蛋：外星人購物中心（宇宙購物中心） */
       const ALIEN_ITEMS = [
         {
-          id: "candle",
-          name: "神祕蠟燭組（3 入裝）",
-          price: 1200,
-          priceText: "1,200 積分（附贈 10 分鐘失眠）",
-          desc: "點燃後可於特定黑暗內暫時逼退高階存在、照亮本來不該存在的逃生路徑。請勿在密閉衣櫃內同時點燃三根。",
-          reply: "「我們」已將蠟燭寄送至您今晚床頭的陰影裡。關燈後就會看到包裝盒了喔！"
+          id: "blood_pool",
+          name: "血欲池",
+          price: 29999999,
+          priceText: "₩29,999,999",
+          desc: "注入溫熱濃稠液體的異界浴池，浸泡後能強行洗去肉體疲勞與外傷；但浸泡超過十秒會聽見池底傳來別人的心跳聲。",
+          reply: "「我們」已將《血欲池》直接接進您家浴室排水孔囉～今晚洗澡時請注意水面高度！"
         },
         {
-          id: "radio",
-          name: "更寬廣的對講機（跨頻率規格）",
-          price: 3500,
-          priceText: "3,500 積分（扣抵一段童年記憶）",
-          desc: "可接通不同樓層、不同分部，甚至已斷線的對講頻道。偶爾會傳來上一任使用者還沒說完的遺言，屬正常良品。",
-          reply: "「我們」已經透過這台對講機聽見您此刻的呼吸聲了呢，音質非常清晰！"
+          id: "candle_set",
+          name: "神祕蠟燭套裝",
+          price: 19999999,
+          priceText: "₩19,999,999",
+          desc: "點燃後可於特定黑暗內暫時逼退高階存在、照亮原本不該存在的逃生路徑。請勿在密閉衣櫃內同時點燃三根。",
+          reply: "「我們」已將蠟燭寄送至您今晚床頭的陰影裡，關燈後就會看到包裝盒囉！"
         },
         {
-          id: "candy",
-          name: "懷舊糖果（Nostalgia Candy）",
-          price: 800,
-          priceText: "800 積分（或 0.5% 現實歸屬感）",
-          desc: "含在嘴裡就會想起「沒有怪談的世界」。警告：連續服用超過三顆，將忘記自己目前在白日夢公司幾樓上班。",
-          reply: "「我們」特別喜歡地球人含著這顆糖果流眼淚時的腦波味道，祝您回味愉快！"
+          id: "snow_white_apple",
+          name: "白雪公主的蘋果",
+          price: 12999999,
+          priceText: "₩12,999,999",
+          desc: "宇宙購物中心熱銷農產品，號稱極度有益美容與精力回復——只不過栽培過程使用了來源不明的特殊有機肥料。",
+          reply: "已出貨！如果咬下第一口覺得很甜，代表肥料正在您體內順利發芽喔～"
         },
         {
-          id: "cutlery",
-          name: "吸血餐具組（刀、叉、湯匙）",
-          price: 4900,
-          priceText: "4,900 積分",
-          desc: "使用這組餐具進食可緩慢回復體力與外傷。若餐具在半夜自行滑出餐盒尋找附近的血液，請不要直接用手去抓。",
-          reply: "已裝箱配送！請記得每天餵食一次，才不會在餐桌上與您搶食喔。"
-        },
-        {
-          id: "resign",
-          name: "白日夢公司強制退社證明書",
-          price: 99999999,
-          priceText: "99,999,999 積分（最後 1 張）",
-          desc: "傳說只要簽署並蓋章，就能徹底從白日夢股份有限公司與怪談世界線永久登出。",
+          id: "we_can_help",
+          name: "我們能幫忙！",
+          price: 66666666,
+          priceText: "₩66,666,666",
+          desc: "只要購買此項服務，「我們」就會親自降臨到您身處的怪談現場或公司樓層，替地球人顧客徹底解決一切麻煩。",
           isTrap: true,
-          reply: "哎呀！此商品剛才已被「金索音」顧客搶購失敗並從宇宙貨架永久下架囉～明天也請地球人準時打卡出勤！"
+          reply: "契約成立！今晚無論您在公司遇到什麼麻煩，「我們」都會親自去幫您把同事與上司一起「處理」掉喔！"
+        },
+        {
+          id: "vampire_cutlery",
+          name: "※折扣！※ 吸血餐具",
+          price: 7999999,
+          priceText: "₩7,999,999",
+          desc: "限時特價中的小叉子與餐刀組。只要吸食血液與怪談之力就會不斷變大變鋒利；半夜自己滑出餐盒覓食時請勿徒手抓取。",
+          reply: "感謝撿便宜！餐具目前很餓，今晚請記得幫它準備一點新鮮的指尖血喔～"
         }
       ];
 
@@ -3248,112 +3583,305 @@
 
       function renderAlienMall() {
         setTheme("theme-alien");
-        document.title = "宇宙購物中心｜「我們」的VIP商場";
+        document.title = "<宇宙購物中心> ※來自外星的超棒商品※~!!";
         brandMark.textContent = "우리";
-        brandTitle.textContent = "外星人購物中心｜宇宙購物中心";
-        brandSub.textContent = "COSMIC_MALL // VIP CUSTOMER #00001";
-        footerId.textContent = "DELIVERY: ORBITAL_DROP // 不接受地球貨幣退貨";
+        brandTitle.textContent = "＜宇宙購物中心＞";
+        brandSub.textContent = "※外星來的超棒商品※~!!";
+        footerId.textContent = "SPACE-MALL // 「我們」祝地球人購物愉快";
 
-        let points = 12800;
+        let points = 88888888;
         const purchased = new Set();
+        let mallView = "splash"; // "splash" (TA-DA 彩虹廣告) -> "shop" (瀏覽器星空賣場) / "reviews" (商店評價)
+        const reviews = [
+          { user: "金** (D組)", stars: "★★★★★", text: "吸血餐具和蠟燭都超好用，但半夜關燈真的會在床邊看到出貨箱。" },
+          { user: "Z9** (已停止登入)", stars: "★★★★★", text: "白雪公主的蘋果超甜，吃完之後已經想不起來原本在公司幾樓上班了。" },
+          { user: "環境部某課", stars: "★☆☆☆☆", text: "不要在員工電腦內網一直彈這個彩虹視窗。" }
+        ];
 
-        const drawMall = (latestReply = "歡迎光臨！『我們』觀察您已經體驗了白日夢世界全部 8 條職涯路線，請隨意挑選地球人用得上的小道具吧。") => {
+        const pixelUfoSvg = (size = 64) => `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="7" y="4" width="10" height="2" fill="#111"/>
+            <rect x="5" y="6" width="2" height="4" fill="#111"/>
+            <rect x="17" y="6" width="2" height="4" fill="#111"/>
+            <rect x="7" y="6" width="10" height="5" fill="#ffffff"/>
+            <rect x="3" y="10" width="18" height="2" fill="#111"/>
+            <rect x="2" y="12" width="20" height="4" fill="#22c55e"/>
+            <rect x="2" y="12" width="2" height="4" fill="#111"/>
+            <rect x="20" y="12" width="2" height="4" fill="#111"/>
+            <rect x="4" y="16" width="16" height="2" fill="#111"/>
+            <rect x="6" y="16" width="3" height="3" fill="#fde047"/>
+            <rect x="11" y="16" width="3" height="3" fill="#fde047"/>
+            <rect x="16" y="16" width="3" height="3" fill="#fde047"/>
+          </svg>
+        `;
+
+        const pixelThumbsUpSvg = () => `
+          <svg width="56" height="56" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="8" y="2" width="4" height="6" fill="#4ade80" stroke="#111" stroke-width="1"/>
+            <rect x="5" y="8" width="11" height="8" fill="#4ade80" stroke="#111" stroke-width="1"/>
+            <rect x="2" y="10" width="4" height="7" fill="#22c55e" stroke="#111" stroke-width="1"/>
+          </svg>
+        `;
+
+        const pixelAlienBeamSvg = () => `
+          <svg width="78" height="92" viewBox="0 0 78 92" aria-hidden="true">
+            <polygon points="36,34 8,90 64,90" fill="rgba(253, 224, 71, 0.36)" />
+            <ellipse cx="36" cy="22" rx="16" ry="18" fill="#22c55e" stroke="#2563eb" stroke-width="2.5"/>
+            <ellipse cx="29" cy="21" rx="5" ry="3.5" transform="rotate(18 29 21)" fill="#1d4ed8"/>
+            <ellipse cx="43" cy="21" rx="5" ry="3.5" transform="rotate(-18 43 21)" fill="#1d4ed8"/>
+            <rect x="33" y="31" width="6" height="2" fill="#1e3a8a"/>
+            <!-- tiny pixel astronaut being beamed -->
+            <rect x="28" y="72" width="10" height="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <rect x="30" y="74" width="6" height="4" fill="#1e40af"/>
+            <rect x="29" y="82" width="8" height="7" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="1"/>
+          </svg>
+        `;
+
+        const drawSplash = () => {
           mainStage.innerHTML = `
-            <section class="card" id="alienMallCard">
-              <span class="doc-tag">8 / 8 ENDINGS COLLECTED // VIP_CHANNEL</span>
-              <h1 style="color:#e9d5ff; margin-bottom:6px;">歡迎來到「我們」的購物中心</h1>
-              <p class="muted" style="margin-bottom:10px;">您的瀏覽器已被宇宙購物中心內網廣告暫時接管。所有商品皆由匿名軌道直接投遞至您身邊的陰影處。</p>
-
-              <div class="mall-wallet">
-                <div>
-                  <div class="muted" style="font-size:10px;">可用宇宙積分</div>
-                  <div style="color:#a3e635; font-weight:800; font-size:15px;">${points.toLocaleString()} PT</div>
-                </div>
-                <div>
-                  <div class="muted" style="font-size:10px;">顧客識別</div>
-                  <div style="color:#f5d0fe; font-weight:700; font-size:13px;">地球人（已買下 ${purchased.size} 件）</div>
-                </div>
+            <section class="alien-sunburst-card">
+              <div class="alien-speech-bubble">
+                <span class="rainbow-text" style="font-size:21px;">新商品上架了！</span>
               </div>
 
-              <div class="mall-log" id="mallLog">
-                <strong>「我們」客服留言：</strong><br>${latestReply}
+              <div class="tada-row">
+                <span class="tada-word">TA</span>
+                ${pixelUfoSvg(72)}
+                ${pixelThumbsUpSvg()}
+                <span class="tada-word right">DA~</span>
               </div>
 
-              <div id="mallCatalog">
-                ${ALIEN_ITEMS.map((item) => {
-                  const isBought = purchased.has(item.id);
-                  return `
-                    <div class="mall-item">
-                      <div class="mall-item-head">
-                        <span class="mall-item-title">${item.name}</span>
-                        <span class="mall-item-price">${item.priceText}</span>
-                      </div>
-                      <p style="font-size:12.5px; color:#d8b4fe; margin-bottom:4px;">${item.desc}</p>
-                      <button
-                        type="button"
-                        class="mall-buy-btn ${isBought ? "bought" : ""}"
-                        data-item="${item.id}"
-                      >
-                        ${isBought ? "已下單（陰影配送中）" : "點擊立即下單"}
-                      </button>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-
-              <button id="exitMallBtn" class="primary-btn" style="margin-top:12px;" type="button">
-                關閉宇宙廣告並返回測驗首頁
+              <button id="splashViewItemsBtn" class="comic-choice-link" type="button">
+                &gt;&gt; 我要看新商品
+              </button>
+              <button id="splashReviewsBtn" class="comic-choice-link sub" type="button">
+                &gt;&gt; 我也要寫商店評價
               </button>
             </section>
           `;
 
-          document.querySelectorAll(".mall-buy-btn").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.getAttribute("data-item");
-              const item = ALIEN_ITEMS.find((x) => x.id === id);
-              if (!item) return;
+          document.getElementById("splashViewItemsBtn").addEventListener("click", () => {
+            audio.playAlienJingle();
+            mallView = "shop";
+            drawBrowserMall();
+          });
 
-              if (item.isTrap) {
-                await triggerScare({
-                  main: "退社失敗",
-                  sub: "地球人怎麼可以隨便下班呢？",
-                  visualDuration: 620,
-                  soundDuration: 2.2,
-                  strobe: true
-                });
-                audio.playAlienJingle();
-                drawMall(item.reply);
-                return;
-              }
+          document.getElementById("splashReviewsBtn").addEventListener("click", () => {
+            audio.playAlienJingle();
+            mallView = "reviews";
+            drawBrowserMall();
+          });
+        };
 
-              if (purchased.has(id)) {
-                audio.playAlienJingle();
-                drawMall(`您已經訂購過「${item.name}」囉，請不要重複點擊，快去床底下簽收吧！`);
-                return;
-              }
+        const drawBrowserMall = (latestReply = "歡迎來到＜宇宙購物中心＞！『我們』觀察您已完成全部 8 條職涯檔案，請放心挑選地球人用得上的外星好物～!!") => {
+          const shopHtml = `
+            <div class="mall-wallet">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span><b>地球人錢包：</b><span style="color:#cc0000; font-weight:900; font-size:16px;">₩${points.toLocaleString()}</span></span>
+                <span><b>已購：</b>${purchased.size} 件</span>
+              </div>
+            </div>
 
-              if (points < item.price) {
-                audio.playAnomalyScrape(1.1);
-                drawMall("您的積分好像不太夠了呢……沒關係，『我們』會先從您今晚的睡眠時間裡預扣！");
-                return;
-              }
+            <div class="mall-log" id="mallLog">
+              <span class="blink-tag">公告</span> <b>「我們」客服留言：</b>${latestReply}
+            </div>
 
-              points -= item.price;
-              purchased.add(id);
-              audio.playAlienJingle();
-              vibrate([40, 30, 60]);
-              drawMall(item.reply);
-            });
+            <div id="mallCatalog">
+              ${ALIEN_ITEMS.map((item, idx) => {
+                const isBought = purchased.has(item.id);
+                return `
+                  <div class="mall-item">
+                    <div class="mall-item-head">
+                      <span class="mall-item-title">${idx === 4 ? "<span class='blink-tag'>HOT</span>" : ""}${item.name}</span>
+                      <span class="mall-item-price">${item.priceText}</span>
+                    </div>
+                    <p style="font-size:12.5px; color:#000000; font-weight:600; margin-bottom:4px;">${item.desc}</p>
+                    <button
+                      type="button"
+                      class="mall-buy-btn ${isBought ? "bought" : ""}"
+                      data-item="${item.id}"
+                    >
+                      ${isBought ? "[ 已放入購物車（陰影配送中）]" : "[ 立刻購買這項商品!! ]"}
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+          let reviewBanner = "歡迎地球人顧客留下真實心得！每則評價都會由『我們』親自閱讀並附贈睡眠扣點。";
+          if (mallView === "reviews" && latestReply.includes("五星評價")) {
+            reviewBanner = latestReply;
+          }
+
+          const escapeHtml = (s) =>
+            s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+          const reviewsHtml = `
+            <div class="mall-log">
+              <strong>「我們」賣場評價欄：</strong><br>${reviewBanner}
+            </div>
+            <div>
+              ${reviews
+                .map(
+                  (r) => `
+                  <div class="review-box">
+                    <div style="display:flex; justify-content:space-between; color:#fde047; margin-bottom:4px;">
+                      <strong>${escapeHtml(r.user)}</strong>
+                      <span>${r.stars}</span>
+                    </div>
+                    <div style="color:#e2e8f0;">${escapeHtml(r.text)}</div>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+            <div style="margin-top:10px;">
+              <input id="reviewInput" type="text" maxlength="60" placeholder="輸入你的地球人商品評價…" style="width:100%; padding:8px; background:#ffffff; border:2px inset #808080; color:#000000; font-family:inherit; font-size:13px;" />
+              <button id="submitReviewBtn" class="mall-buy-btn" type="button">[ 送出商店評價!! ]</button>
+            </div>
+          `;
+
+          mainStage.innerHTML = `
+            <section class="retro-browser-win" id="alienMallCard">
+              <div class="retro-tab-bar">
+                <div class="retro-tab">Microsoft Internet Explorer - &lt;宇宙購物中心&gt;</div>
+                <div>[ _ ][ □ ][ × ]</div>
+              </div>
+              <div class="retro-url-bar">
+                <span>網址(D):</span>
+                <div class="retro-url-input">http://cosmic-mall.우리/vip_8of8.htm</div>
+              </div>
+              <div class="retro-marquee-bar">
+                <span class="retro-marquee-inner">★☆★ 狂賀!! &lt;宇宙購物中心&gt; 全館大拍賣!! 地球人限時搶購中 ※「我們」保證親自送達您的床底下!! ★☆★</span>
+              </div>
+
+              <div class="space-canvas-hero">
+                <div class="space-alien-left">${pixelAlienBeamSvg()}</div>
+                <div class="space-ufo-right">${pixelUfoSvg(46)}</div>
+
+                <div class="comic-starburst">
+                  <div class="mall-main-title rainbow-text">&lt;宇宙購物中心&gt;</div>
+                  <div class="mall-sub-banner">※來自外星的超棒商品※~!!</div>
+                </div>
+
+                <div class="space-nav-links">
+                  <button id="tabShopBtn" class="space-link-btn ${mallView === "shop" ? "active" : ""}" type="button">&gt;&gt; 我要看商品</button>
+                  <button id="tabReviewsBtn" class="space-link-btn ${mallView === "reviews" ? "active" : ""}" type="button">&gt;&gt; 我也要寫商店評價</button>
+                </div>
+              </div>
+
+              <div class="space-body-panel">
+                ${mallView === "reviews" ? reviewsHtml : shopHtml}
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+                  <button id="backToTadaBtn" class="mall-buy-btn" style="margin:0;" type="button">
+                    [ 重看彩虹首頁 ]
+                  </button>
+                  <button id="exitMallBtn" class="mall-buy-btn" style="margin:0; color:#990000;" type="button">
+                    [ 關閉視窗回測驗 ]
+                  </button>
+                </div>
+
+                <div class="hit-counter-box">
+                  您是第 <span class="hit-digits">0008889</span> 位闖入的地球人<br>
+                  <span style="font-size:10px; color:#404040;">最佳瀏覽解析度：800×600 ｜ Internet Explorer 6.0</span>
+                </div>
+              </div>
+            </section>
+          `;
+
+          document.getElementById("tabShopBtn").addEventListener("click", () => {
+            audio.playPaperClick();
+            mallView = "shop";
+            drawBrowserMall(latestReply);
+          });
+
+          document.getElementById("tabReviewsBtn").addEventListener("click", () => {
+            audio.playPaperClick();
+            mallView = "reviews";
+            drawBrowserMall(latestReply);
+          });
+
+          document.getElementById("backToTadaBtn").addEventListener("click", () => {
+            audio.playAlienJingle();
+            mallView = "splash";
+            drawSplash();
           });
 
           document.getElementById("exitMallBtn").addEventListener("click", () => {
             audio.playPaperClick();
             renderIntro();
           });
+
+          if (mallView === "shop") {
+            document.querySelectorAll(".mall-buy-btn").forEach((btn) => {
+              btn.addEventListener("click", async () => {
+                const id = btn.getAttribute("data-item");
+                const item = ALIEN_ITEMS.find((x) => x.id === id);
+                if (!item) return;
+
+                if (item.isTrap) {
+                  await triggerScare({
+                    main: "「我們」已受理委託",
+                    sub: "正在前往地球人顧客所在座標……",
+                    visualDuration: 720,
+                    soundDuration: 2.6,
+                    strobe: true
+                  });
+                  audio.playAlienJingle();
+                  drawBrowserMall(item.reply);
+                  return;
+                }
+
+                if (purchased.has(id)) {
+                  audio.playAlienJingle();
+                  drawBrowserMall(`您已經訂購過「${item.name}」囉，快去床底下簽收吧！`);
+                  return;
+                }
+
+                if (points < item.price) {
+                  audio.playAnomalyScrape(1.1);
+                  drawBrowserMall("韓元餘額不太夠了呢……沒關係，『我們』先從您下個月的薪資與睡眠時間預扣好囉！");
+                  return;
+                }
+
+                points -= item.price;
+                purchased.add(id);
+                audio.playAlienJingle();
+                vibrate([40, 30, 60]);
+                drawBrowserMall(item.reply);
+              });
+            });
+          } else if (mallView === "reviews") {
+            const submitBtn = document.getElementById("submitReviewBtn");
+            const input = document.getElementById("reviewInput");
+            if (submitBtn && input) {
+              submitBtn.addEventListener("click", () => {
+                const val = input.value.trim();
+                if (!val) return;
+                reviews.unshift({ user: "第17期地球人 (您)", stars: "★★★★★", text: val });
+                audio.playAlienJingle();
+                drawBrowserMall("感謝您的五星評價！『我們』已紀錄您的所在座標！");
+              });
+            }
+          }
         };
 
-        drawMall();
+        drawSplash();
       }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("reset") === "1") {
+          localStorage.removeItem(CODEX_STORAGE_KEY);
+        } else if (params.get("demo") === "7") {
+          localStorage.setItem(
+            CODEX_STORAGE_KEY,
+            JSON.stringify(["A_GROUP", "B_GROUP", "Z_GROUP", "SECURITY", "RND_TEAM", "REGAN", "NAMHAE"])
+          );
+        }
+      } catch (_) {}
 
       renderIntro();
     })();
