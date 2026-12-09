@@ -99,6 +99,102 @@
       font-family: var(--font-sans);
     }
 
+    /* 最終 8/8 彩蛋：外星人購物中心（宇宙購物中心） */
+    body.theme-alien {
+      --bg: #070312;
+      --surface: #110824;
+      --surface-alt: #180d33;
+      --text: #f3e8ff;
+      --text-muted: #a78bfa;
+      --accent: #a3e635;
+      --accent-ink: #070312;
+      --accent-soft: rgba(163, 230, 53, 0.14);
+      --border: #3b1d6e;
+      --border-strong: #a3e635;
+      font-family: var(--font-mono);
+    }
+
+    body.theme-alien .crt-overlay {
+      opacity: 0.45;
+    }
+
+    .alien-popup-bar {
+      border: 1.5px dashed #a3e635;
+      background: #120829;
+      color: #f3e8ff;
+      padding: 12px 13px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+    }
+
+    .mall-wallet {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      margin: 12px 0 14px;
+      font-size: 11.5px;
+    }
+
+    .mall-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .mall-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mall-item-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #e9d5ff;
+    }
+
+    .mall-item-price {
+      font-size: 11.5px;
+      color: #a3e635;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mall-buy-btn {
+      width: 100%;
+      min-height: 40px;
+      margin-top: 8px;
+      border: 1px solid #a3e635;
+      background: rgba(163, 230, 53, 0.12);
+      color: #a3e635;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mall-buy-btn.bought {
+      border-color: #6d28d9;
+      background: rgba(109, 40, 217, 0.2);
+      color: #c4b5fd;
+    }
+
+    .mall-log {
+      border-left: 3px solid #e879f9;
+      background: rgba(232, 121, 249, 0.08);
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #f5d0fe;
+    }
+
     /* CRT 掃描線與暗角（僅崩壞後顯示） */
     .crt-overlay {
       position: fixed;
@@ -775,6 +871,59 @@
       border-color: var(--accent);
     }
 
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      letter-spacing: 0.03em;
+    }
+
+    .secondary-btn:active {
+      opacity: 0.82;
+    }
+
+    .report-modal {
+      width: 100%;
+      max-width: 390px;
+      background: #0b0c0e;
+      border: 1px solid #3f3f46;
+      color: #e4e4e7;
+      padding: 16px;
+      font-family: var(--font-mono);
+    }
+
+    .report-preview-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border: 1px solid #27272a;
+      background: #050506;
+      margin-bottom: 10px;
+    }
+
+    .share-status {
+      font-size: 11.5px;
+      color: #a1a1aa;
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
+
     .footer-id {
       text-align: center;
       font-size: 10px;
@@ -810,6 +959,22 @@
       <div class="fake-modal-title" id="modalTitle">[SYSTEM NOTICE]</div>
       <p id="modalBody" style="font-size: 13px; color: #d4d4d8;"></p>
       <button id="modalConfirmBtn" class="primary-btn" style="background:#991b1b; border-color:#ef4444; color:#fff; min-height:44px; font-size:13px;">繼續</button>
+    </div>
+  </div>
+
+  <!-- 簡略報告圖預覽／下載／分享彈窗 -->
+  <div id="reportModalBackdrop" class="modal-backdrop">
+    <div class="report-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.05em;">[SUMMARY DOSSIER EXPORT]</span>
+        <button id="reportCloseBtn" type="button" style="background:none; border:1px solid #3f3f46; color:#d4d4d8; padding:3px 9px; font-size:11px; font-family:inherit; cursor:pointer;">關閉</button>
+      </div>
+      <img id="reportPreviewImg" class="report-preview-img" alt="簡略報告圖片" />
+      <div id="reportStatusText" class="share-status">手機若未自動存入相簿，可長按上方圖片儲存</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button id="reportSaveAgainBtn" type="button" class="secondary-btn" style="margin:0; min-height:42px; background:#18181b; border-color:#52525b; color:#f4f4f5;">下載 PNG</button>
+        <button id="reportNativeShareBtn" type="button" class="primary-btn" style="margin:0; min-height:42px; background:#991b1b; border-color:#ef4444; color:#fff;">分享給朋友</button>
+      </div>
     </div>
   </div>
 
@@ -1219,6 +1384,31 @@
             osc.stop(now + idx * 0.14 + 0.9);
           });
         }
+
+        /* 外星人購物中心：微走音復古宇宙賣場提示音 */
+        playAlienJingle() {
+          if (!this.ctx || this.muted) return;
+          const now = this.ctx.currentTime;
+          const sc = this.scale();
+          const notes = [440, 554.37, 659.25, 864.0]; // 最後一音刻意偏低走音
+          notes.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, now + idx * 0.11);
+            if (idx === 3) {
+              osc.frequency.linearRampToValueAtTime(812, now + idx * 0.11 + 0.5);
+            }
+            g.gain.setValueAtTime(0.001, now + idx * 0.11);
+            g.gain.linearRampToValueAtTime(0.085 * sc, now + idx * 0.11 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.11 + 0.65);
+            osc.connect(g);
+            if (this.reverbNode) g.connect(this.reverbNode).connect(this.ctx.destination);
+            g.connect(this.ctx.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.7);
+          });
+        }
       }
 
       const audio = new HorrorAudioEngine();
@@ -1246,12 +1436,14 @@
           },
           reganSignal: 0,
           failMistakes: 0,
+          alienPopupShown: false,
           activeTimers: [],
           dodgedButtons: new Set()
         };
       }
 
       let state = createInitialState();
+      let currentReportBundle = null;
 
       function clearQuestionTimers() {
         state.activeTimers.forEach((id) => clearTimeout(id));
@@ -1722,6 +1914,7 @@
           clearance: "政府公務機密（對白日夢企業端完全屏蔽）",
           summary:
             "本局監測到您於白日夢股份有限公司非法招攬測驗期間，多次拒絕犧牲一般民眾且成功回傳外部加密座標。現已強制切斷該公司伺服器存取，並依《超自然災難特別處置條例》核准您的保護移交與公務員任用。",
+          shareQuote: "白日夢公司伺服器存取已切斷。您因拒絕犧牲民眾並回傳座標，改由環境部超自然災難管理局「玄武 1 組」緊急徵召。",
           traits: [
             "在企業高壓話術下仍堅持民眾安全優先，拒絕將人命視為「夢境溶液」採集耗材。",
             "具備判別外部求救頻率的冷靜判斷力。",
@@ -1743,6 +1936,7 @@
           clearance: "最低階作業員（禁止返回總部大樓）",
           summary:
             "受試者於篩選期間屢次觸犯基本條例、無法辨識文字陷阱或呈現無意義盲從。總部現場探查組不予錄取，現依雇傭契約第 9 條強制調派至南海分公司地下作業區，遞補昨日凌晨空出之床位。",
+          shareQuote: "適性審查不合格。總部拒絕錄取，強制調派至南海分公司地下 Z 班，脖頸期限貼紙剩餘：099 日。",
           traits: [
             "規則判讀與危機應變未達總部最低生還基準。",
             "配給標準：每日冷飯糰配一小撮小魚乾；房內無對外窗戶。",
@@ -1764,6 +1958,7 @@
           clearance: "LEVEL-3（含獨立辦公區出入權）",
           summary:
             "受試者在高度異常干擾下仍能抓出條例字面漏洞，同時保持「一定要活著回去」的強烈執念。雖然行事風格與傳統菁英大相徑庭，卻擁有極度適合在必死怪談裡硬生生找出生路的異常適性。",
+          shareQuote: "擅長在必死規則裡抓漏洞求生的社畜新人。已配發動物面具與防汙染西裝——別隨便相信「任何」能回家的捷徑。",
           traits: [
             "對「規定怎麼寫」極度敏感，不會輕易被紅字恐嚇或道德陷阱帶偏。",
             "願意為了保住自己與身邊人的命而陽奉陰違，並且擅長寫出挑不出毛病的報告。",
@@ -1785,6 +1980,7 @@
           clearance: "LEVEL-4（直屬理事級管轄線）",
           summary:
             "極端冷靜、精算且毫不手軟。在多數人會因突發恐怖而遲疑的場合，您能瞬間將「自身利益」與「任務回收率」置於最高順位。A 組不需要多餘的情感，只需要每次都能準時帶著高純度原料走出現場的怪物。",
+          shareQuote: "極端冷靜、精算與零情緒波動。歡迎加入 15 樓核心精銳 A 組——只要準時帶回原料就好。",
           traits: [
             "遇到隊友或平民出現異常徵兆時，能毫不猶豫執行損益切割。",
             "精神抗壓極高，對恐嚇與幻覺幾乎沒有多餘情緒反應。",
@@ -1806,6 +2002,7 @@
           clearance: "LEVEL-4（直覺觀測特設組）",
           summary:
             "您的作答紀錄顯示出一種缺乏邏輯依據、卻精準避開所有致命假選項的統計偏差。在情報殘缺、非生即死的二選一死局面前，您總能挑中唯一正確的那一邊——這正是 B 組組長一直在找的人。",
+          shareQuote: "在非生即死的二選一死局面前，總是靠無法解釋的直覺挑中生路。已配屬至精銳辨偽組 B 組。",
           traits: [
             "對真／偽（True / False）與文字誘導具有近乎本能的反感。",
             "與其花時間驗證線索，更依賴瞬間的危機直覺直接做決定。",
@@ -1827,6 +2024,7 @@
           clearance: "LEVEL-1（無個人辦公區／大通鋪待命區）",
           summary:
             "受試者未展現出菁英組所需的決定性能力，也不具備研發或保安價值，僅保留勉強可用的基礎服從度與雜務執行力。現配屬至現場探察隊 Z 組（收尾組），專門負責在菁英隊伍撤離後進場清理殘骸、搬運剩餘低價原料與填補前線缺口。",
+          shareQuote: "未達菁英基準。配屬至專門替 A、B 組清理殘骸與填坑的外勤收尾組——死在現場也不會有調查報告。",
           traits: [
             "在菁英 A、B 組眼中屬於標準的免洗耗材，主要用途是幫忙踩雷與善後。",
             "死在現場時通常不會有正式追悼或調查報告，人事系統只會自動補進下一批新人。",
@@ -1848,6 +2046,7 @@
           clearance: "LEVEL-3（限制區域駐守／武裝鎮壓許可）",
           summary:
             "作答末段偵測到您體內已殘留不可逆之怪談污染反應，無法復原為一般常規社員。依公司內部強制處置條款，您已失去探查組或正常退社資格，強制分派至安全管理部「保安隊」執勤。",
+          shareQuote: "生理邊界已發生不可逆畸變，無法恢復一般社員身分。強制編入安全管理部保安隊，永久駐守公司大樓。",
           traits: [
             "面對異常時毫無退避傾向，反而呈現與怪談同調之物理攻擊與壓制衝動。",
             "生理指標已發生不可逆異變，無法再通過正常人類社會返家審查。",
@@ -1869,6 +2068,7 @@
           clearance: "LEVEL-4（地下三層無菌實驗室）",
           summary:
             "面對明顯能致死的超自然現象，您表現出來的不是恐懼，而是強烈的好奇與紀錄慾。這份對危險幾乎麻木的求知傾向，讓您成為白日夢公司最理想的研發人才。",
+          shareQuote: "已完成四肢、內臟器官與精神完整度之無償處分切結。正式配屬地下三層夢境溶液研發部。",
           traits: [
             "求知衝動遠大於一般人類的趨吉避凶本能。",
             "對『夢境溶液』原料成分與怪談運作邏輯有著異常敏感度。",
@@ -1903,7 +2103,7 @@
       });
 
       function setTheme(themeClass) {
-        document.body.classList.remove("theme-scp", "theme-regan", "theme-namhae", "theme-wish");
+        document.body.classList.remove("theme-scp", "theme-regan", "theme-namhae", "theme-wish", "theme-alien");
         if (themeClass) document.body.classList.add(themeClass);
       }
 
@@ -1931,6 +2131,10 @@
       /* 1) 首頁：純黑白冷淡企業表單 */
       function renderIntro() {
         clearQuestionTimers();
+        if (currentReportBundle && currentReportBundle.url) {
+          URL.revokeObjectURL(currentReportBundle.url);
+        }
+        currentReportBundle = null;
         state = createInitialState();
         setTheme("");
         audio.setBgmPresence(0.0, 1800);
@@ -1960,11 +2164,24 @@
               <span>啟用低刺激模式（減弱高對比閃屏並限制峰值音量）</span>
             </label>
             <button id="startBtn" class="primary-btn" type="button">同意保密條款並開始作答</button>
+            ${
+              unlocked.length >= 8
+                ? `<button id="introAlienBtn" class="secondary-btn" style="margin-top:10px; border-style:dashed;" type="button">[8/8 已解鎖] 連線至：外星人購物中心</button>`
+                : ""
+            }
             <p class="muted" style="text-align:center; margin-top:12px; margin-bottom:0; font-family:var(--font-mono);">
               ARCHIVE UNLOCKED: ${unlocked.length} / 8
             </p>
           </section>
         `;
+
+        const introAlienBtn = document.getElementById("introAlienBtn");
+        if (introAlienBtn) {
+          introAlienBtn.addEventListener("click", async () => {
+            await audio.init();
+            enterAlienMallSequence();
+          });
+        }
 
         document.getElementById("startBtn").addEventListener("click", async () => {
           const safeCheck = document.getElementById("safeModeCheck");
@@ -2611,19 +2828,531 @@
                   })
                   .join("")}
               </div>
+              ${
+                unlocked.length >= 8
+                  ? `<div class="alien-popup-bar">
+                      <div style="font-size:11px; color:#a3e635; margin-bottom:4px;">[UNFILTERED_AD // 來源：未知軌道]</div>
+                      <div style="font-size:13px; line-height:1.55;">恭喜地球人顧客集齊全部 8 份檔案！『我們』已為您開通 VIP 內網直購通道。</div>
+                      <button id="openAlienMallBtn" class="mall-buy-btn" type="button">進入外星人購物中心（宇宙購物中心）</button>
+                    </div>`
+                  : ""
+              }
             </div>
 
-            <button id="replayBtn" class="primary-btn" style="margin-top:18px;" type="button">
+            <div class="share-actions">
+              <button id="downloadReportBtn" class="secondary-btn" type="button">
+                下載簡略報告圖
+              </button>
+              <button id="shareReportBtn" class="secondary-btn" type="button" style="border-color:var(--accent); color:var(--accent);">
+                分享測驗結果
+              </button>
+            </div>
+
+            <button id="replayBtn" class="primary-btn" style="margin-top:10px;" type="button">
               銷毀本次紀錄並重新開始
             </button>
           </section>
         `;
 
         bindRedactions(document.getElementById("resultCard"));
+        const openAlienMallBtn = document.getElementById("openAlienMallBtn");
+        if (openAlienMallBtn) {
+          openAlienMallBtn.addEventListener("click", () => {
+            enterAlienMallSequence();
+          });
+        }
+        if (unlocked.length >= 8 && !state.alienPopupShown) {
+          state.alienPopupShown = true;
+          const tid = setTimeout(async () => {
+            audio.playAlienJingle();
+            await showFakeModal(
+              "[宇宙購物中心 // 內網插播廣告]",
+              "您好！『我們』偵測到您已完整經歷白日夢公司與周邊機構的全部 8 種結局。<br><br>您現在獲得進入<strong>「外星人購物中心」</strong>的特別顧客權限。要順便逛逛嗎？",
+              "前往宇宙購物中心"
+            );
+            enterAlienMallSequence();
+          }, 1450);
+          state.activeTimers.push(tid);
+        }
+        document.getElementById("downloadReportBtn").addEventListener("click", () => {
+          audio.playPaperClick();
+          openReportExportModal(end, true);
+        });
+        document.getElementById("shareReportBtn").addEventListener("click", () => {
+          audio.playPaperClick();
+          shareReportResult(end);
+        });
         document.getElementById("replayBtn").addEventListener("click", () => {
           audio.playPaperClick();
           renderIntro();
         });
+      }
+
+      /* 8) 簡略版 SCP 報告圖生成器 (1080x1080 適合社群分享) */
+      const reportModalBackdrop = document.getElementById("reportModalBackdrop");
+      const reportPreviewImg = document.getElementById("reportPreviewImg");
+      const reportStatusText = document.getElementById("reportStatusText");
+      const reportCloseBtn = document.getElementById("reportCloseBtn");
+      const reportSaveAgainBtn = document.getElementById("reportSaveAgainBtn");
+      const reportNativeShareBtn = document.getElementById("reportNativeShareBtn");
+
+      reportCloseBtn.addEventListener("click", () => {
+        reportModalBackdrop.classList.remove("active");
+        audio.playPaperClick();
+      });
+
+      reportModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === reportModalBackdrop) {
+          reportModalBackdrop.classList.remove("active");
+        }
+      });
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const chars = Array.from(text);
+        let line = "";
+        let curY = y;
+        for (let i = 0; i < chars.length; i++) {
+          const testLine = line + chars[i];
+          if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+            ctx.fillText(line, x, curY);
+            line = chars[i];
+            curY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, curY);
+          curY += lineHeight;
+        }
+        return curY;
+      }
+
+      function generateSummaryReportCard(end) {
+        return new Promise((resolve) => {
+          const W = 1080;
+          const H = 1080;
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // 依結局套用配色
+          let palette = {
+            bg: "#060709",
+            card: "#0c0d10",
+            border: "#2c2d33",
+            accent: "#dc2626",
+            text: "#e4e4e7",
+            muted: "#71717a",
+            headerTitle: "DAYDREAM CO. // CLASSIFIED DOSSIER"
+          };
+
+          if (end.id === "REGAN") {
+            palette = {
+              bg: "#07101c",
+              card: "#0d192b",
+              border: "#1f3a5f",
+              accent: "#38bdf8",
+              text: "#e2e8f0",
+              muted: "#94a3b8",
+              headerTitle: "環境部｜超自然災難管理局 // 加密徵召"
+            };
+          } else if (end.id === "NAMHAE") {
+            palette = {
+              bg: "#050906",
+              card: "#0b120d",
+              border: "#253426",
+              accent: "#b91c1c",
+              text: "#a3b18a",
+              muted: "#58694e",
+              headerTitle: "DAYDREAM NAMHAE // UNIT Z DISPOSITION"
+            };
+          }
+
+          // 背景與內頁框
+          ctx.fillStyle = palette.bg;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.fillStyle = palette.card;
+          ctx.fillRect(48, 48, W - 96, H - 96);
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(48, 48, W - 96, H - 96);
+
+          // 內角準星線
+          ctx.strokeStyle = palette.accent;
+          ctx.lineWidth = 3;
+          const cLen = 26;
+          [[48, 48, 1, 1], [W - 48, 48, -1, 1], [48, H - 48, 1, -1], [W - 48, H - 48, -1, -1]].forEach(
+            ([cx, cy, dx, dy]) => {
+              ctx.beginPath();
+              ctx.moveTo(cx, cy + dy * cLen);
+              ctx.lineTo(cx, cy);
+              ctx.lineTo(cx + dx * cLen, cy);
+              ctx.stroke();
+            }
+          );
+
+          // 頂部檔案列
+          ctx.fillStyle = palette.muted;
+          ctx.font = '700 22px "Cascadia Mono", Consolas, "Courier New", monospace';
+          ctx.fillText(palette.headerTitle, 96, 118);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = palette.accent;
+          ctx.fillText(`DOC // ${end.docCode}`, W - 96, 118);
+          ctx.textAlign = "left";
+
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(96, 144);
+          ctx.lineTo(W - 96, 144);
+          ctx.stroke();
+
+          // 傾斜印章
+          ctx.save();
+          ctx.translate(104, 210);
+          ctx.rotate(-0.045);
+          ctx.font = '900 28px "Cascadia Mono", Consolas, "Noto Sans TC", sans-serif';
+          const stampW = Math.min(W - 240, ctx.measureText(end.stamp).width + 46);
+          ctx.strokeStyle = palette.accent;
+          ctx.lineWidth = 4;
+          ctx.strokeRect(0, -34, stampW, 54);
+          ctx.fillStyle = palette.accent;
+          ctx.fillText(end.stamp, 22, 3);
+          ctx.restore();
+
+          // 所屬機構與部門名稱
+          ctx.fillStyle = palette.muted;
+          ctx.font = '600 25px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+          ctx.fillText(end.org, 96, 304);
+
+          ctx.fillStyle = palette.text;
+          ctx.font = '800 56px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+          const afterTitleY = wrapCanvasText(ctx, end.codexName, 96, 382, W - 192, 72);
+
+          // 權限行
+          ctx.fillStyle = palette.accent;
+          ctx.font = '700 22px "Cascadia Mono", Consolas, "Noto Sans TC", monospace';
+          ctx.fillText(`CLEARANCE // ${end.clearance}`, 96, afterTitleY + 12);
+
+          // 簡略摘要框（避免洩漏全部結局內容，留白懸疑）
+          const boxY = afterTitleY + 52;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
+          ctx.fillRect(96, boxY, W - 192, 236);
+          ctx.fillStyle = palette.accent;
+          ctx.fillRect(96, boxY, 6, 236);
+
+          ctx.fillStyle = palette.text;
+          ctx.font = '500 29px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+          wrapCanvasText(ctx, end.shareQuote || end.summary, 128, boxY + 56, W - 252, 46);
+
+          // SCP 黑條裝飾
+          const redY = boxY + 276;
+          ctx.fillStyle = palette.muted;
+          ctx.font = '700 20px "Cascadia Mono", Consolas, monospace';
+          ctx.fillText("DETAILED_NOTES :", 96, redY);
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(310, redY - 22, 450, 28);
+          ctx.strokeStyle = palette.accent;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(310, redY - 22, 450, 28);
+          ctx.fillStyle = palette.accent;
+          ctx.fillText("[REDACTED]", 780, redY);
+
+          // 底部三欄簡略數據
+          const unlockedCount = loadCodex().length;
+          const metrics = [
+            { label: "精神穩定度", val: `${Math.max(0, state.sanity)}%` },
+            { label: "異常干涉率", val: `${Math.min(100, state.corruption)}%` },
+            { label: "已回收檔案", val: `${unlockedCount} / 8` }
+          ];
+          const statY = 824;
+          const colW = (W - 192 - 32) / 3;
+          metrics.forEach((m, i) => {
+            const mx = 96 + i * (colW + 16);
+            ctx.fillStyle = "rgba(255,255,255,0.025)";
+            ctx.fillRect(mx, statY, colW, 114);
+            ctx.strokeStyle = palette.border;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(mx, statY, colW, 114);
+
+            ctx.fillStyle = palette.muted;
+            ctx.font = '600 20px "Noto Sans TC", sans-serif';
+            ctx.fillText(m.label, mx + 22, statY + 40);
+
+            ctx.fillStyle = i === 1 && state.corruption >= 40 ? "#ef4444" : palette.text;
+            ctx.font = '800 36px "Cascadia Mono", Consolas, monospace';
+            ctx.fillText(m.val, mx + 22, statY + 88);
+          });
+
+          // 頁尾浮水印
+          ctx.fillStyle = palette.muted;
+          ctx.font = '600 19px "Cascadia Mono", Consolas, "Noto Sans TC", monospace';
+          ctx.fillText("白日夢股份有限公司第 17 期適性檢核 // 簡略報告存根", 96, 994);
+          ctx.textAlign = "right";
+          ctx.fillText("ID: #17-BDM-0409", W - 96, 994);
+          ctx.textAlign = "left";
+
+          // CRT 掃描線覆蓋
+          ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+          for (let sy = 0; sy < H; sy += 4) {
+            ctx.fillRect(0, sy, W, 1);
+          }
+
+          canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            const filename = `daydream-report-${end.id.toLowerCase()}.png`;
+            resolve({ blob, url, filename, end });
+          }, "image/png");
+        });
+      }
+
+      function triggerBlobDownload(bundle) {
+        const a = document.createElement("a");
+        a.href = bundle.url;
+        a.download = bundle.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      async function getOrBuildReportBundle(end) {
+        if (currentReportBundle && currentReportBundle.end.id === end.id) {
+          return currentReportBundle;
+        }
+        if (currentReportBundle && currentReportBundle.url) {
+          URL.revokeObjectURL(currentReportBundle.url);
+        }
+        currentReportBundle = await generateSummaryReportCard(end);
+        return currentReportBundle;
+      }
+
+      async function openReportExportModal(end, autoDownload = false) {
+        const bundle = await getOrBuildReportBundle(end);
+        reportPreviewImg.src = bundle.url;
+        reportStatusText.textContent = autoDownload
+          ? "已嘗試下載 PNG；手機亦可直接長按圖片儲存相簿"
+          : "已生成簡略報告圖片（1080×1080）";
+
+        reportSaveAgainBtn.onclick = () => {
+          audio.playPaperClick();
+          triggerBlobDownload(bundle);
+          reportStatusText.textContent = "已重新送出下載請求";
+        };
+
+        reportNativeShareBtn.onclick = () => {
+          audio.playPaperClick();
+          shareReportResult(end);
+        };
+
+        reportModalBackdrop.classList.add("active");
+        if (autoDownload) {
+          triggerBlobDownload(bundle);
+        }
+      }
+
+      async function shareReportResult(end) {
+        const bundle = await getOrBuildReportBundle(end);
+        const shareText = `白日夢股份有限公司第 17 期適性測驗結果：我被分發到了「${end.codexName}」。`;
+
+        try {
+          const file = new File([bundle.blob], bundle.filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: "白日夢股份有限公司｜適性測驗報告",
+              text: shareText,
+              files: [file]
+            });
+            return;
+          }
+          if (navigator.share) {
+            const payload = {
+              title: "白日夢股份有限公司｜適性測驗報告",
+              text: shareText
+            };
+            if (window.location.protocol.startsWith("http")) {
+              payload.url = window.location.href;
+            }
+            await navigator.share(payload);
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+
+        // 桌機或不支援原生檔案分享時：複製文字 + 開啟簡略報告圖預覽
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(shareText);
+          } catch (_) {}
+        }
+        await openReportExportModal(end, false);
+        reportStatusText.textContent = "已複製分享文案，請儲存上方圖片一併發佈至社群";
+      }
+
+      /* 9) 8/8 最終彩蛋：外星人購物中心（宇宙購物中心） */
+      const ALIEN_ITEMS = [
+        {
+          id: "candle",
+          name: "神祕蠟燭組（3 入裝）",
+          price: 1200,
+          priceText: "1,200 積分（附贈 10 分鐘失眠）",
+          desc: "點燃後可於特定黑暗內暫時逼退高階存在、照亮本來不該存在的逃生路徑。請勿在密閉衣櫃內同時點燃三根。",
+          reply: "「我們」已將蠟燭寄送至您今晚床頭的陰影裡。關燈後就會看到包裝盒了喔！"
+        },
+        {
+          id: "radio",
+          name: "更寬廣的對講機（跨頻率規格）",
+          price: 3500,
+          priceText: "3,500 積分（扣抵一段童年記憶）",
+          desc: "可接通不同樓層、不同分部，甚至已斷線的對講頻道。偶爾會傳來上一任使用者還沒說完的遺言，屬正常良品。",
+          reply: "「我們」已經透過這台對講機聽見您此刻的呼吸聲了呢，音質非常清晰！"
+        },
+        {
+          id: "candy",
+          name: "懷舊糖果（Nostalgia Candy）",
+          price: 800,
+          priceText: "800 積分（或 0.5% 現實歸屬感）",
+          desc: "含在嘴裡就會想起「沒有怪談的世界」。警告：連續服用超過三顆，將忘記自己目前在白日夢公司幾樓上班。",
+          reply: "「我們」特別喜歡地球人含著這顆糖果流眼淚時的腦波味道，祝您回味愉快！"
+        },
+        {
+          id: "cutlery",
+          name: "吸血餐具組（刀、叉、湯匙）",
+          price: 4900,
+          priceText: "4,900 積分",
+          desc: "使用這組餐具進食可緩慢回復體力與外傷。若餐具在半夜自行滑出餐盒尋找附近的血液，請不要直接用手去抓。",
+          reply: "已裝箱配送！請記得每天餵食一次，才不會在餐桌上與您搶食喔。"
+        },
+        {
+          id: "resign",
+          name: "白日夢公司強制退社證明書",
+          price: 99999999,
+          priceText: "99,999,999 積分（最後 1 張）",
+          desc: "傳說只要簽署並蓋章，就能徹底從白日夢股份有限公司與怪談世界線永久登出。",
+          isTrap: true,
+          reply: "哎呀！此商品剛才已被「金索音」顧客搶購失敗並從宇宙貨架永久下架囉～明天也請地球人準時打卡出勤！"
+        }
+      ];
+
+      async function enterAlienMallSequence() {
+        clearQuestionTimers();
+        progressWrap.style.display = "none";
+        audio.playAlienJingle();
+        audio.setBgmPresence(0.42, 4200);
+        renderAlienMall();
+      }
+
+      function renderAlienMall() {
+        setTheme("theme-alien");
+        document.title = "宇宙購物中心｜「我們」的VIP商場";
+        brandMark.textContent = "우리";
+        brandTitle.textContent = "外星人購物中心｜宇宙購物中心";
+        brandSub.textContent = "COSMIC_MALL // VIP CUSTOMER #00001";
+        footerId.textContent = "DELIVERY: ORBITAL_DROP // 不接受地球貨幣退貨";
+
+        let points = 12800;
+        const purchased = new Set();
+
+        const drawMall = (latestReply = "歡迎光臨！『我們』觀察您已經體驗了白日夢世界全部 8 條職涯路線，請隨意挑選地球人用得上的小道具吧。") => {
+          mainStage.innerHTML = `
+            <section class="card" id="alienMallCard">
+              <span class="doc-tag">8 / 8 ENDINGS COLLECTED // VIP_CHANNEL</span>
+              <h1 style="color:#e9d5ff; margin-bottom:6px;">歡迎來到「我們」的購物中心</h1>
+              <p class="muted" style="margin-bottom:10px;">您的瀏覽器已被宇宙購物中心內網廣告暫時接管。所有商品皆由匿名軌道直接投遞至您身邊的陰影處。</p>
+
+              <div class="mall-wallet">
+                <div>
+                  <div class="muted" style="font-size:10px;">可用宇宙積分</div>
+                  <div style="color:#a3e635; font-weight:800; font-size:15px;">${points.toLocaleString()} PT</div>
+                </div>
+                <div>
+                  <div class="muted" style="font-size:10px;">顧客識別</div>
+                  <div style="color:#f5d0fe; font-weight:700; font-size:13px;">地球人（已買下 ${purchased.size} 件）</div>
+                </div>
+              </div>
+
+              <div class="mall-log" id="mallLog">
+                <strong>「我們」客服留言：</strong><br>${latestReply}
+              </div>
+
+              <div id="mallCatalog">
+                ${ALIEN_ITEMS.map((item) => {
+                  const isBought = purchased.has(item.id);
+                  return `
+                    <div class="mall-item">
+                      <div class="mall-item-head">
+                        <span class="mall-item-title">${item.name}</span>
+                        <span class="mall-item-price">${item.priceText}</span>
+                      </div>
+                      <p style="font-size:12.5px; color:#d8b4fe; margin-bottom:4px;">${item.desc}</p>
+                      <button
+                        type="button"
+                        class="mall-buy-btn ${isBought ? "bought" : ""}"
+                        data-item="${item.id}"
+                      >
+                        ${isBought ? "已下單（陰影配送中）" : "點擊立即下單"}
+                      </button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <button id="exitMallBtn" class="primary-btn" style="margin-top:12px;" type="button">
+                關閉宇宙廣告並返回測驗首頁
+              </button>
+            </section>
+          `;
+
+          document.querySelectorAll(".mall-buy-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-item");
+              const item = ALIEN_ITEMS.find((x) => x.id === id);
+              if (!item) return;
+
+              if (item.isTrap) {
+                await triggerScare({
+                  main: "退社失敗",
+                  sub: "地球人怎麼可以隨便下班呢？",
+                  visualDuration: 620,
+                  soundDuration: 2.2,
+                  strobe: true
+                });
+                audio.playAlienJingle();
+                drawMall(item.reply);
+                return;
+              }
+
+              if (purchased.has(id)) {
+                audio.playAlienJingle();
+                drawMall(`您已經訂購過「${item.name}」囉，請不要重複點擊，快去床底下簽收吧！`);
+                return;
+              }
+
+              if (points < item.price) {
+                audio.playAnomalyScrape(1.1);
+                drawMall("您的積分好像不太夠了呢……沒關係，『我們』會先從您今晚的睡眠時間裡預扣！");
+                return;
+              }
+
+              points -= item.price;
+              purchased.add(id);
+              audio.playAlienJingle();
+              vibrate([40, 30, 60]);
+              drawMall(item.reply);
+            });
+          });
+
+          document.getElementById("exitMallBtn").addEventListener("click", () => {
+            audio.playPaperClick();
+            renderIntro();
+          });
+        };
+
+        drawMall();
       }
 
       renderIntro();
