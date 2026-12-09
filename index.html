@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>白日夢股份有限公司｜新進人員適性檢核</title>
   <style>
     :root {
@@ -27,16 +27,27 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
+      height: auto;
+      min-height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: auto;
+      min-height: 100%;
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       transition: background-color 0.55s ease, color 0.35s ease;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      overflow-x: clip;
+      overflow-y: visible;
+      touch-action: pan-y pinch-zoom;
     }
 
     /* Phase 2-3：SCP 機密終端 */
@@ -563,13 +574,13 @@
     .app-shell {
       width: 100%;
       max-width: 480px;
-      min-height: 100dvh;
       margin: 0 auto;
-      padding: env(safe-area-inset-top, 10px) 16px env(safe-area-inset-bottom, 22px);
+      padding: env(safe-area-inset-top, 10px) 16px max(52px, env(safe-area-inset-bottom, 28px));
       display: flex;
       flex-direction: column;
       position: relative;
       z-index: 10;
+      overflow-x: clip;
     }
 
     /* 頂部公司列：Phase 1 像真正冷冰冰的企業內網表頭 */
@@ -703,17 +714,18 @@
 
     /* 內容區 */
     .main-stage {
-      flex: 1;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 14px 0 20px;
+      justify-content: flex-start;
+      padding: 14px 0 36px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       padding: 20px 18px;
+      margin: auto 0;
       position: relative;
       transition: border-color 0.3s ease, background-color 0.3s ease;
     }
@@ -805,7 +817,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      touch-action: manipulation;
+      touch-action: pan-y manipulation;
       transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
     }
 
@@ -1130,6 +1142,8 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .modal-backdrop.active {
@@ -1139,6 +1153,7 @@
     .fake-modal {
       width: 100%;
       max-width: 360px;
+      margin: auto;
       background: #0c0d10;
       border: 1px solid #b91c1c;
       color: #e4e4e7;
@@ -1223,6 +1238,7 @@
     .report-modal {
       width: 100%;
       max-width: 390px;
+      margin: auto;
       background: #0b0c0e;
       border: 1px solid #3f3f46;
       color: #e4e4e7;
@@ -2465,6 +2481,7 @@
 
       /* 1) 首頁：純黑白冷淡企業表單 */
       function renderIntro() {
+        window.scrollTo(0, 0);
         clearQuestionTimers();
         if (currentReportBundle && currentReportBundle.url) {
           URL.revokeObjectURL(currentReportBundle.url);
@@ -2577,6 +2594,7 @@
 
       /* 3) 渲染題目 */
       function renderQuestion() {
+        window.scrollTo(0, 0);
         clearQuestionTimers();
         state.dodgedButtons.clear();
 
@@ -2810,6 +2828,7 @@
 
       /* 5.6) 研究開發組前置：可複選陷阱題（不提南海，未完整獻出器官/手腳/精神則跳警示並丟去南海） */
       function renderResearchConsent() {
+        window.scrollTo(0, 0);
         clearQuestionTimers();
         setTheme("theme-scp");
         audio.setBgmPresence(1.65, 6500);
@@ -2920,6 +2939,7 @@
 
       /* 6) D組虛假結局：「任何」跳動 -> 系統崩潰 -> 沒有怪談的世界 */
       function renderDFakeEnding() {
+        window.scrollTo(0, 0);
         unlockCodex(ENDINGS.D_REAL.id);
         state.inWishHeaven = true;
         audio.setBgmPresence(0.0, 20000);
@@ -3066,6 +3086,7 @@
 
       /* 7) 渲染 SCP 公文結局頁 */
       function renderEnding(end) {
+        window.scrollTo(0, 0);
         clearQuestionTimers();
         unlockCodex(end.id);
         setTheme(end.theme);
@@ -3594,6 +3615,7 @@
       }
 
       function renderAlienMall() {
+        window.scrollTo(0, 0);
         setTheme("theme-alien");
         document.title = "<宇宙購物中心> ※來自外星的超棒商品※~!!";
         brandMark.textContent = "우리";
