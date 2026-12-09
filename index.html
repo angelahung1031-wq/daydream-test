@@ -1458,16 +1458,27 @@
               this.bgmBuffer = await this.ctx.decodeAudioData(rawBuf);
               this.bgmFilter = this.ctx.createBiquadFilter();
               this.bgmFilter.type = "lowpass";
-              this.bgmFilter.frequency.value = 2600;
+              this.bgmFilter.frequency.value = 4800;
 
               this.bgmGain = this.ctx.createGain();
-              this.bgmGain.gain.value = this.muted ? 0 : 0.56;
+              this.bgmGain.gain.value = this.muted ? 0 : 1.55 * (this.safeMode ? 0.55 : 1.0);
+
+              this.bgmCompressor = this.ctx.createDynamicsCompressor();
+              this.bgmCompressor.threshold.value = -16;
+              this.bgmCompressor.knee.value = 14;
+              this.bgmCompressor.ratio.value = 6;
+              this.bgmCompressor.attack.value = 0.005;
+              this.bgmCompressor.release.value = 0.2;
 
               this.bgmSource = this.ctx.createBufferSource();
               this.bgmSource.buffer = this.bgmBuffer;
               this.bgmSource.loop = true;
 
-              this.bgmSource.connect(this.bgmFilter).connect(this.bgmGain).connect(this.ctx.destination);
+              this.bgmSource
+                .connect(this.bgmFilter)
+                .connect(this.bgmGain)
+                .connect(this.bgmCompressor)
+                .connect(this.ctx.destination);
               this.bgmSource.start(0);
               this.bgmStarted = true;
             }
@@ -1476,7 +1487,7 @@
             try {
               this.fallbackAudio = new Audio(BGM_DATA_URI);
               this.fallbackAudio.loop = true;
-              this.fallbackAudio.volume = this.muted ? 0 : 0.62;
+              this.fallbackAudio.volume = this.muted ? 0 : 1.0;
               await this.fallbackAudio.play();
               this.bgmStarted = true;
             } catch (_) {}
@@ -1486,7 +1497,7 @@
         }
 
         setBgmPresence(level, cutoffHz = 20000) {
-          const target = this.muted ? 0 : level * (this.safeMode ? 0.65 : 1.0);
+          const target = this.muted ? 0 : level * (this.safeMode ? 0.55 : 1.0);
           if (this.bgmGain && this.ctx) {
             const now = this.ctx.currentTime;
             this.bgmGain.gain.cancelScheduledValues(now);
@@ -1501,11 +1512,12 @@
 
         setMuted(val) {
           this.muted = val;
+          const activeLevel = (state.corrupted ? 2.2 : 1.55) * (this.safeMode ? 0.55 : 1.0);
           if (this.bgmGain && this.ctx) {
-            this.bgmGain.gain.setTargetAtTime(val ? 0 : (state.corrupted ? 0.85 : 0.56), this.ctx.currentTime, 0.15);
+            this.bgmGain.gain.setTargetAtTime(val ? 0 : activeLevel, this.ctx.currentTime, 0.15);
           }
           if (this.fallbackAudio) {
-            this.fallbackAudio.volume = val ? 0 : (state.corrupted ? 0.85 : 0.62);
+            this.fallbackAudio.volume = val ? 0 : 1.0;
           }
         }
 
@@ -2511,8 +2523,8 @@
           audio.safeMode = Boolean(safeCheck && safeCheck.checked);
           await audio.init();
           audio.playPaperClick();
-          // 在黑白正常期先以較清晰但略悶沉的音量循環播放上傳的背景音訊
-          audio.setBgmPresence(0.56, 2600);
+          // 在黑白正常期即以明顯清晰的大音量循環播放背景音訊
+          audio.setBgmPresence(1.55, 4800);
           state.screen = "quiz";
           state.qIndex = 0;
           renderQuestion();
@@ -2545,8 +2557,8 @@
         state.sanity = 88;
         state.corruption = 12;
         setTheme("theme-scp");
-        // 崩壞後拉開背景音訊高頻並提高存在感
-        audio.setBgmPresence(0.85, 18000);
+        // 崩壞後拉開背景音訊全頻段並進一步放大存在感
+        audio.setBgmPresence(2.2, 20000);
 
         document.title = "白日夢株式會社｜現場出勤終審";
         brandMark.textContent = "///";
@@ -2767,7 +2779,7 @@
             soundDuration: 3.3,
             strobe: true
           });
-          audio.setBgmPresence(0.55, 1100);
+          audio.setBgmPresence(1.4, 2400);
           renderEnding(ENDINGS.NAMHAE);
           return;
         }
@@ -2786,12 +2798,12 @@
           renderDFakeEnding();
         } else if (best === "SEC") {
           await triggerSecurityMeltTransition();
-          audio.setBgmPresence(0.55, 2200);
+          audio.setBgmPresence(1.5, 4500);
           renderEnding(ENDINGS.SEC);
         } else if (best === "RND") {
           renderResearchConsent();
         } else {
-          audio.setBgmPresence(0.48, 2500);
+          audio.setBgmPresence(1.35, 6000);
           renderEnding(ENDINGS[best]);
         }
       }
@@ -2800,7 +2812,7 @@
       function renderResearchConsent() {
         clearQuestionTimers();
         setTheme("theme-scp");
-        audio.setBgmPresence(0.62, 3200);
+        audio.setBgmPresence(1.65, 6500);
 
         document.title = "研究開發組｜入組前置授權確認";
         brandMark.textContent = "RND";
@@ -2844,7 +2856,7 @@
 
           if (allRequiredChecked) {
             audio.playAnomalyScrape(1.1);
-            audio.setBgmPresence(0.48, 2500);
+            audio.setBgmPresence(1.35, 6000);
             renderEnding(ENDINGS.RND);
           } else {
             await triggerScare({
@@ -2854,7 +2866,7 @@
               soundDuration: 3.2,
               strobe: true
             });
-            audio.setBgmPresence(0.55, 1100);
+            audio.setBgmPresence(1.4, 2400);
             renderEnding(ENDINGS.NAMHAE);
           }
         });
@@ -3039,7 +3051,7 @@
               if (btn) {
                 btn.addEventListener("click", () => {
                   audio.playPaperClick();
-                  audio.setBgmPresence(0.42, 2200);
+                  audio.setBgmPresence(1.3, 4500);
                   renderEnding(ENDINGS.D_REAL);
                 });
               }
@@ -3532,44 +3544,44 @@
       const ALIEN_ITEMS = [
         {
           id: "blood_pool",
-          name: "血欲池",
+          name: "血浴缸",
           price: 29999999,
           priceText: "₩29,999,999",
-          desc: "注入溫熱濃稠液體的異界浴池，浸泡後能強行洗去肉體疲勞與外傷；但浸泡超過十秒會聽見池底傳來別人的心跳聲。",
-          reply: "「我們」已將《血欲池》直接接進您家浴室排水孔囉～今晚洗澡時請注意水面高度！"
+          desc: "黑白棋盤格紋閃亮浴缸，底部配有四隻金色貓腳底座。主打「青春的浴缸／返老還童妙藥」，但內容物接觸空氣後會快速變質，成分與現代地球人的鮮血有關。",
+          reply: "無摺匯款確認中！「我們」會在 3 秒後把整座《血浴缸》從半空中直接掉進您家浴室裡喔～（拆封恕不退貨）"
         },
         {
           id: "candle_set",
           name: "神祕蠟燭套裝",
           price: 19999999,
           priceText: "₩19,999,999",
-          desc: "點燃後可於特定黑暗內暫時逼退高階存在、照亮原本不該存在的逃生路徑。請勿在密閉衣櫃內同時點燃三根。",
-          reply: "「我們」已將蠟燭寄送至您今晚床頭的陰影裡，關燈後就會看到包裝盒囉！"
+          desc: "外觀像繽紛可愛的兒童 DIY 手作包。由三名使用者各自抽出卡片並引導出卡片象徵的力量來製作蠟燭。警告：原料接觸空氣 12 小時即變質，拆封後不可退換。",
+          reply: "已出貨！請找齊三位同事一起抽卡製作蠟燭，原料會在 12 小時內變質，請盡快使用喔！"
         },
         {
           id: "snow_white_apple",
           name: "白雪公主的蘋果",
           price: 12999999,
           priceText: "₩12,999,999",
-          desc: "宇宙購物中心熱銷農產品，號稱極度有益美容與精力回復——只不過栽培過程使用了來源不明的特殊有機肥料。",
-          reply: "已出貨！如果咬下第一口覺得很甜，代表肥料正在您體內順利發芽喔～"
+          desc: "宣傳標語為「白雪山蘋果真的超好吃！兼具美容與營養！」，效果遠勝一般果園產品；但說明文後段暗示其栽培過程使用了極為詭異的不明肥料。",
+          reply: "無摺匯款已入帳！蘋果正從半空中掉落，祝您享受白雪山神秘肥料栽種出的甜美營養～"
         },
         {
           id: "we_can_help",
           name: "我們能幫忙！",
           price: 66666666,
           priceText: "₩66,666,666",
-          desc: "只要購買此項服務，「我們」就會親自降臨到您身處的怪談現場或公司樓層，替地球人顧客徹底解決一切麻煩。",
+          desc: "外觀是一顆紅色按鈕，側面印著「緊急逃生」小字。只要按下這顆按鈕，外星人「我們」就會直接介入現場帶走顧客或展開所謂的救援行動。",
           isTrap: true,
-          reply: "契約成立！今晚無論您在公司遇到什麼麻煩，「我們」都會親自去幫您把同事與上司一起「處理」掉喔！"
+          reply: "您已按下紅色『緊急逃生』按鈕！「我們」已經鎖定您目前所在的地球座標，馬上親自來接您囉！"
         },
         {
           id: "vampire_cutlery",
           name: "※折扣！※ 吸血餐具",
           price: 7999999,
           priceText: "₩7,999,999",
-          desc: "限時特價中的小叉子與餐刀組。只要吸食血液與怪談之力就會不斷變大變鋒利；半夜自己滑出餐盒覓食時請勿徒手抓取。",
-          reply: "感謝撿便宜！餐具目前很餓，今晚請記得幫它準備一點新鮮的指尖血喔～"
+          desc: "看似迷你精緻的小叉子與餐刀組（實為成長型武器）。只要吸食犧牲者的鮮血或怪談中的特殊液體，便會越變越大、越來越鋒利，並浮現雕花與紅寶石裝飾。",
+          reply: "已從半空中掉出！記得定期讓它吸食一點鮮血或奇怪液體，這組餐具很快就會成長為超強武器喔！"
         }
       ];
 
@@ -3577,7 +3589,7 @@
         clearQuestionTimers();
         progressWrap.style.display = "none";
         audio.playAlienJingle();
-        audio.setBgmPresence(0.42, 4200);
+        audio.setBgmPresence(1.05, 8000);
         renderAlienMall();
       }
 
@@ -3726,11 +3738,11 @@
                 .map(
                   (r) => `
                   <div class="review-box">
-                    <div style="display:flex; justify-content:space-between; color:#fde047; margin-bottom:4px;">
+                    <div style="display:flex; justify-content:space-between; color:#0000cc; margin-bottom:4px;">
                       <strong>${escapeHtml(r.user)}</strong>
-                      <span>${r.stars}</span>
+                      <span style="color:#cc0000;">${r.stars}</span>
                     </div>
-                    <div style="color:#e2e8f0;">${escapeHtml(r.text)}</div>
+                    <div style="color:#000000;">${escapeHtml(r.text)}</div>
                   </div>
                 `
                 )
@@ -3815,7 +3827,7 @@
           });
 
           if (mallView === "shop") {
-            document.querySelectorAll(".mall-buy-btn").forEach((btn) => {
+            document.querySelectorAll(".mall-buy-btn[data-item]").forEach((btn) => {
               btn.addEventListener("click", async () => {
                 const id = btn.getAttribute("data-item");
                 const item = ALIEN_ITEMS.find((x) => x.id === id);
