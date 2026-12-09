@@ -1297,7 +1297,10 @@
     <div class="fake-modal">
       <div class="fake-modal-title" id="modalTitle">[SYSTEM NOTICE]</div>
       <p id="modalBody" style="font-size: 13px; color: #d4d4d8;"></p>
-      <button id="modalConfirmBtn" class="primary-btn" style="background:#991b1b; border-color:#ef4444; color:#fff; min-height:44px; font-size:13px;">繼續</button>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button id="modalConfirmBtn" class="primary-btn" style="background:#991b1b; border-color:#ef4444; color:#fff; min-height:44px; font-size:13px;">繼續</button>
+        <button id="modalCancelBtn" class="secondary-btn" style="display:none; margin-top:0; background:#18181b; border-color:#52525b; color:#e4e4e7; min-height:42px; font-size:13px;" type="button">離開</button>
+      </div>
     </div>
   </div>
 
@@ -1836,6 +1839,7 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalBody = document.getElementById("modalBody");
       const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+      const modalCancelBtn = document.getElementById("modalCancelBtn");
 
       function triggerScare({ main, sub = "", visualDuration = 650, soundDuration = 2.6, strobe = true }) {
         return new Promise((resolve) => {
@@ -1862,22 +1866,41 @@
         });
       }
 
-      function showFakeModal(title, body, btnText = "確認") {
+      function showFakeModal(title, body, btnText = "確認", cancelText = "") {
         return new Promise((resolve) => {
           modalTitle.textContent = title;
           modalBody.innerHTML = body;
           modalConfirmBtn.textContent = btnText;
+          if (cancelText) {
+            modalCancelBtn.textContent = cancelText;
+            modalCancelBtn.style.display = "block";
+          } else {
+            modalCancelBtn.style.display = "none";
+          }
           modalBackdrop.classList.add("active");
           audio.playHeartbeat();
           vibrate([60, 100, 60]);
 
-          const handler = () => {
+          const cleanup = () => {
             modalBackdrop.classList.remove("active");
-            modalConfirmBtn.removeEventListener("click", handler);
-            audio.playPaperClick();
-            resolve();
+            modalConfirmBtn.removeEventListener("click", onConfirm);
+            modalCancelBtn.removeEventListener("click", onCancel);
           };
-          modalConfirmBtn.addEventListener("click", handler);
+
+          const onConfirm = () => {
+            cleanup();
+            audio.playPaperClick();
+            resolve(true);
+          };
+
+          const onCancel = () => {
+            cleanup();
+            audio.playPaperClick();
+            resolve(false);
+          };
+
+          modalConfirmBtn.addEventListener("click", onConfirm);
+          modalCancelBtn.addEventListener("click", onCancel);
         });
       }
 
@@ -3221,12 +3244,15 @@
           state.alienPopupShown = true;
           const tid = setTimeout(async () => {
             audio.playAlienJingle();
-            await showFakeModal(
+            const goMall = await showFakeModal(
               "[宇宙購物中心 // 內網插播廣告]",
               "您好！『我們』偵測到您已完整經歷白日夢公司與周邊機構的全部 8 種結局。<br><br>您現在獲得進入<strong>「外星人購物中心」</strong>的特別顧客權限。要順便逛逛嗎？",
-              "前往宇宙購物中心"
+              "前往宇宙購物中心",
+              "離開（暫不進入）"
             );
-            enterAlienMallSequence();
+            if (goMall) {
+              enterAlienMallSequence();
+            }
           }, 1450);
           state.activeTimers.push(tid);
         }
@@ -3691,6 +3717,9 @@
               <button id="splashReviewsBtn" class="comic-choice-link sub" type="button">
                 &gt;&gt; 我也要寫商店評價
               </button>
+              <button id="splashLeaveBtn" class="comic-choice-link sub" style="color:#990000;" type="button">
+                &gt;&gt; 離開（不進入購物中心）
+              </button>
             </section>
           `;
 
@@ -3704,6 +3733,11 @@
             audio.playAlienJingle();
             mallView = "reviews";
             drawBrowserMall();
+          });
+
+          document.getElementById("splashLeaveBtn").addEventListener("click", () => {
+            audio.playPaperClick();
+            renderIntro();
           });
         };
 
